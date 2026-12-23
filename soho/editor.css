@@ -1,0 +1,302 @@
+/* Separate the lit product from the work surface. The header and price stay in reach
+   while the list alone scrolls, even with the longer final-sale terms. */
+#soho[data-editing]:not([data-editing=""]) {
+  --inset:max(18px,min(5vw,28px),env(safe-area-inset-left),env(safe-area-inset-right));
+  --paper-rule:#dbd4c6;
+  --brass:#e1c69a;
+  --reading:Manrope,system-ui,sans-serif;
+  --body-size:clamp(.9375rem, 1.3vw, 1rem);
+  --support:.875rem;
+  --caption:.8125rem;
+  overflow-anchor:none;
+}
+#soho .editor:not([hidden]) {
+  --ink:#f7efdf; --muted:#d8d8c8; --hair:#ede3c637; --accent-ink:var(--brass);
+  --paper:#19271f; --gold:var(--brass); --quiet:var(--muted); color-scheme:dark;
+  display:grid;grid-template-rows:auto minmax(0,1fr);
+  min-height:0;min-width:0;padding:0;overflow:hidden;
+  align-self:stretch;color:var(--ink);background:linear-gradient(115deg,#233229,#18261e 85%);
+  border-block:1px solid #cfb18087;
+}
+.editor .edit-bar {
+  display:flex;align-items:center;gap:8px;margin:0 var(--inset);min-height:66px;
+  border-bottom:1px solid var(--hair)
+}
+#soho .editor #edit-title {font:400 clamp(28px,7.8vw,34px)/1.12 var(--serif);margin:0;letter-spacing:-.025em;overflow-wrap:anywhere}
+#soho .edit-bar button {min-width:44px;min-height:44px;font:600 var(--body-size)/1.4 var(--reading);color:var(--accent-ink)}
+#soho #edit-back {margin:0 -3px 0 -10px;display:grid;place-items:center}
+#edit-back svg {width:20px;height:20px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;fill:none}
+#soho .edit-bar .finish {margin-left:auto;text-align:right}
+#soho .edit-bar button:active {opacity:.6}
+#soho .edit-scroll {min-width:0;overflow:auto;overscroll-behavior:contain;scroll-padding-block:4px;scrollbar-width:thin;scrollbar-color:#cdb89285 transparent;padding:0 var(--inset) 16px}
+#soho .editor :is(button,summary,a,select){scroll-margin:0;min-width:0;overflow-wrap:anywhere}
+#soho .editor button:focus-visible,#soho .editor summary:focus-visible {outline:2px solid var(--accent-ink);outline-offset:-2px}
+#soho .editor #choices{margin:12px 0;gap:10px}
+#soho[data-editing=list] .editor #choices{margin-top:0;gap:0}
+#soho[data-editing=list] .edit-bar {border-bottom:none}
+#soho .edit-bar #edit-title em {font-weight:400;margin-right:.08em}
+#soho .edit-bar .finish::after {content:"";margin-left:9px;display:inline-block;width:12px;height:6px;border:solid currentColor;border-width:0 0 1.4px 1.4px;transform:translateY(-3px) rotate(-45deg)}
+#soho:has(.previewing) .edit-bar .finish::after {content:none}
+#maker-note {box-sizing:content-box;min-height:2lh;font:450 var(--body-size)/1.48 var(--reading);text-wrap:pretty;color:var(--muted);padding:0 0 16px;border-bottom:1px solid var(--hair)}
+#soho .editor #choices .line {
+  display:grid;grid-template-columns:fit-content(45%) minmax(0,1fr) 18px;column-gap:14px;
+  min-height:58px;align-items:center;border:0;border-bottom:1px solid var(--hair);padding:5px 0;
+}
+#soho .editor #choices .line strong {font-size:var(--body-size);font-weight:600}
+#soho .editor #choices .line small {display:flex;align-items:center;justify-content:flex-end;gap:10px;text-align:right;font:500 var(--body-size)/1.38 var(--reading);color:#e2ddce}
+#choices .line small span {min-width:0}
+#choices .line .detail-arrow {width:14px;height:10px;justify-self:end;position:relative;color:var(--brass)}
+.detail-arrow::before,.detail-arrow::after {content:"";position:absolute;right:0;top:50%;border-top:1px solid}
+.detail-arrow::before {width:100%}
+.detail-arrow::after {width:6px;height:6px;transform:translateY(-43%) rotate(45deg);border-right:1px solid}
+#choices .line .hide-cut {width:23px;height:23px;display:block;overflow:hidden;flex:none;outline:1px solid #efdbac50;outline-offset:-1px}
+.hide-cut :is(img,.dye-sample) {width:100%;height:100%;object-fit:cover;display:block}
+.hide-cut .house-sample {transform:scale(10.5);transform-origin:44% 68%}
+.hide-cut .house-sample[src*="museum"] {transform:scale(15.5);transform-origin:55% 67%}
+.hide-cut .dye-sample {background:radial-gradient(ellipse at 28% 37%,var(--glow),var(--base),var(--shade))}
+#soho .editor #choices>button:not(.line) {border-radius:2px;padding:8px;min-height:44px;gap:2px;font-size:var(--support);overflow-wrap:anywhere}
+#soho .editor #choices>button.full {justify-content:center;align-items:center;color:var(--accent-ink);font-weight:600}
+#soho .editor #choices .line+.full {margin-top:14px}
+#soho .editor #choices>button[aria-pressed=true] {border-color:var(--brass);box-shadow:inset 0 0 0 1px var(--brass);background:#f5d5a50f}
+#soho .editor #choices>button:active {background:#edcd9218}
+@media(hover:hover){#soho .editor #choices>button:hover {background:#edcd920d}}
+#soho .editor #choices .tile {border-radius:0;margin:0 0 4px;overflow:hidden;background:radial-gradient(ellipse at center,#546053,#323f34)}
+#soho .editor #implication {margin:0;padding:9px 0;border-bottom:1px solid var(--hair);color:var(--accent-ink)}
+#soho .editor .leather-origin {padding:8px 0 2px;color:var(--muted);font-size:var(--caption)}
+#soho .editor .edit-scroll {position:relative}
+#soho .editor #detail-notes {margin:0;border-top:none;color:var(--muted)}
+#soho .editor #detail-notes summary {min-height:44px;color:var(--accent-ink);font-size:var(--support)}
+#soho .editor #detail-notes p {color:var(--muted);font-size:var(--support);line-height:1.52}
+#soho .editor #detail-notes strong {color:var(--accent-ink)}
+#soho .editor #hint {max-width:none}
+#soho .editor .tools {border-top:1px solid var(--hair);flex-wrap:wrap}
+#soho .editor .tools a {display:none}
+#soho .editor .tools div {width:100%;gap:8px;justify-content:space-between}
+#soho .editor .tools button {font-size:var(--support);min-height:44px}
+#soho .editor .hide-library {--accent:var(--brass);--panel:var(--paper);--sub:var(--muted);--rule:var(--hair);--hover:#edcd9217}
+#soho .editor .hide-pop {max-height:none;overflow:visible;border:0;margin:6px 0 0}
+#soho .editor .hide-filters {padding:0;gap:2px;top:0}
+#soho .editor .hide-filters button {min-height:44px;font-size:var(--caption)}
+#soho .editor .hide-group {margin:0}
+#soho .editor .hide-group :is(h4,h5) {position:static}
+#soho .editor .hide-group button {border-radius:0;min-height:48px}
+#soho .editor .hide-trigger {border-radius:1px}
+#soho .editor .hide-bar {gap:8px}
+#soho .editor .shade-row {margin-inline:0;gap:6px;flex-wrap:wrap}
+#soho .editor .shade-row select {margin:0;flex:1;min-width:92px;max-width:44%;min-height:44px;border-radius:1px;color:var(--ink);background:var(--panel);border-color:var(--hair)}
+#soho .editor .shade-row button {flex:1;line-height:1.4;justify-content:flex-end;text-align:right}
+#soho .editor .shade-row {margin:8px 0 6px}
+#soho .editor .hide-filters {background:var(--paper)}
+#soho .editor .hide-library .hide-end.shade-row button {font-size:var(--caption)}
+#soho .editor .tools {padding-top:3px}
+#soho .showroom:has(.editor:not([hidden])) .technical #light-clock {background:#223026fa;padding:5px 8px 8px;border-radius:14px;box-shadow:0 4px 12px #1f271b42}
+#soho .showroom:has(.editor:not([hidden])) .technical #light-clock small {white-space:normal}
+#soho .scene:has(.editor:not([hidden])) .edit-scroll {scroll-padding-bottom:14px}
+#soho[data-editing=upper] .edit-scroll {scroll-padding-top:46px}
+#soho .editor .hide-library .hide-trigger span {min-width:0}
+#soho .editor .hide-library .hide-trigger .dye-sample {flex-shrink:0}
+#soho .editor .edit-bar {margin-inline:var(--inset)}
+#soho .editor .edit-bar .finish {flex-shrink:0}
+#soho .editor .hide-end button {color:var(--accent-ink)}
+#soho .editor .hide-end {color:var(--muted)}
+#soho .editor .hide-filters button {justify-content:center;flex:1 0 auto}
+#soho .editor .house-stock button {height:44px}
+#soho .editor .hide-group h4 {font:600 1rem/1.45 var(--reading)}
+#soho .editor .hide-group small {color:var(--sub)}
+#soho .showroom:has(.editor:not([hidden])) .view-tools {display:grid;margin:4px auto 6px;min-width:0;max-width:100%}
+#soho .showroom:has(.editor:not([hidden])) #study-label {display:none}
+#soho #exploring {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 8px;line-height:1.45}
+#soho #exploring>div {display:contents}
+#soho #explore-terms {grid-area:2/1/3/-1}
+#soho #edit-price {grid-area:1/2}
+#soho #exploring #explore-name {font:600 1rem/1.35 var(--reading)}
+#soho #explore-terms {margin-top:3px;font-size:var(--caption)}
+#soho #edit-price {font:650 1rem/1.35 var(--reading);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(min-width:801px){
+  #soho:has(.editor:not([hidden])) .scene {grid-template-rows:auto minmax(0,1fr)}
+  #soho .showroom:has(.editor:not([hidden])) {height:clamp(465px,calc(100svh - 236px),880px);grid-template-columns:clamp(348px,33%,465px) minmax(0,1fr);grid-template-rows:100%;margin:20px 0}
+  #soho .showroom:has(.editor:not([hidden])) .object {align-self:center}
+  #soho .showroom:has(.editor:not([hidden])) .canvas {width:min(97%,calc(139svh - 350px));min-width:min(100%,340px)}
+  #soho .editor .edit-bar,#soho .editor .edit-scroll {--inset:20px}
+  #soho .editor #edit-title {font-size:34px}
+}
+@media(max-width:800px){
+  #soho:has(.editor:not([hidden])) {display:grid;height:100vh;height:100dvh;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr)}
+  #soho:has(.editor:not([hidden])) .scene {padding:0;min-height:0;display:block;background:radial-gradient(ellipse 80% min(40svh,350px) at 50% min(17svh,160px),#586653,#263429 80%,#1e2a22)}
+  #soho:has(.editor:not([hidden])) .mast{display:none}
+  #soho .scene .showroom:has(.editor:not([hidden])) {display:grid;grid-template: auto minmax(0,1fr) / minmax(0,1fr);margin:0;padding:0;height:100%;max-width:none;min-width:0}
+  #soho .scene .showroom:has(.editor:not([hidden])) .object {
+    grid-area:1/1;align-self:stretch;position:relative;top:auto;z-index:auto;background:none;
+    margin:0 auto;width:100%;max-width:510px;min-width:0;
+    padding:max(10px,env(safe-area-inset-top)) var(--inset) 0;
+    grid-template-columns:minmax(0,1fr);grid-template-rows:auto 54px
+  }
+  #soho .scene .showroom:has(.editor:not([hidden])) .canvas {width:min(100%,43svh,390px);min-width:0}
+  #soho .showroom:has(.editor:not([hidden])) #light-clock {top:6%;right:var(--inset);width:40%}
+  #soho .scene .editor:not([hidden]) {grid-area:2/1;width:100%;border-bottom:none;box-shadow:0 -5px 20px #101c121c;--inset:max(18px,min(5vw,26px),calc((100vw - 506px)/2),env(safe-area-inset-left),env(safe-area-inset-right))}
+  #soho:has(.editor:not([hidden])) .checkout {position:static;min-height:0;min-width:0;border-top:1px solid var(--paper-rule);padding:12px max(var(--inset),calc((100vw - 506px)/2)) max(12px,env(safe-area-inset-bottom));box-shadow:none;background:#f2ede3}
+  #soho:has(.editor:not([hidden])) .checkout .move-copy {min-width:0}
+  #soho:has(.editor:not([hidden])) .checkout .move-meta {min-width:0}
+  #soho:has(.editor:not([hidden])) .checkout .move-head {gap:4px;flex-wrap:wrap}
+  #soho:has(.editor:not([hidden])) .move-actions .plain {white-space:normal}
+  #soho:has(.editor:not([hidden])) .move-actions .button {min-width:0}
+  #soho:has(.editor:not([hidden])) .checkout.previewing {padding-top:9px}
+  #soho .editor .edit-bar {min-height:58px}
+  #soho .editor #edit-title {font-size:clamp(28px,8.2vw,34px)}
+  #soho .editor #choices .line {min-height:54px;column-gap:10px}
+}
+@media(max-width:370px){
+  #soho .editor #choices .line {grid-template-columns:fit-content(45%) minmax(0,1fr) 16px;column-gap:7px}
+  #soho[data-editing]:not([data-editing=""]) {--body-size:.875rem}
+  #soho .editor #choices .line small {gap:6px}
+}
+@media(max-height:660px) and (max-width:800px){
+  #soho .scene .showroom:has(.editor:not([hidden])) .canvas {width:min(100%,37svh)}
+  #soho .editor .edit-bar {min-height:48px}
+  #soho .editor #choices .line {min-height:51px}
+}
+@media(max-height:490px) and (max-width:800px){
+  #soho:has(.editor:not([hidden])) {height:auto;min-height:100dvh}
+  #soho .scene .editor:not([hidden]) {height:65dvh;min-height:240px}
+  #soho:has(.editor:not([hidden])) .checkout {position:sticky;bottom:0;z-index:3}
+}
+
+/* In phone landscape, make room beside the boot instead of stacking two short panes. */
+@media(min-width:540px) and (max-width:950px) and (max-height:490px){
+  #soho:has(.editor:not([hidden])) {height:auto;min-height:100dvh;display:flex;flex-direction:column}
+  #soho:has(.editor:not([hidden])) .scene {flex:1;min-height:0;display:block;padding:0}
+  #soho:has(.editor:not([hidden])) .mast {display:none}
+  #soho .scene .showroom:has(.editor:not([hidden])) {height:max(262px,calc(100dvh - 85px));margin:0;padding:0;display:grid;grid-template:minmax(0,1fr) / minmax(0,1fr) minmax(300px,50%);width:100%;max-width:none}
+  #soho .scene .showroom:has(.editor:not([hidden])) .object {grid-area:1/1;align-self:center;padding:4px max(12px,env(safe-area-inset-left));min-width:0}
+  #soho .scene .showroom:has(.editor:not([hidden])) .canvas {width:min(94%,72svh)}
+  #soho .scene .showroom:has(.editor:not([hidden])) .editor {grid-area:1/2;height:100%;border-left:1px solid #cfb18087;--inset:max(14px,env(safe-area-inset-right))}
+  #soho .editor .edit-bar,#soho .editor .edit-scroll {--inset:max(14px,env(safe-area-inset-right))}
+  #soho .editor .edit-bar {min-height:50px}
+  #soho[data-editing]:not([data-editing=""]) {--body-size:.875rem}
+  #soho .editor #edit-title {font-size:25px}
+  #soho .editor #choices .line {column-gap:6px}
+  #soho:has(.editor:not([hidden])) .checkout {position:static;padding:8px var(--inset) max(8px,env(safe-area-inset-bottom));min-height:72px}
+  #soho .showroom:has(.editor:not([hidden])) .view-tools {grid-template-columns:1fr minmax(0,46%) 1fr}
+  #soho .showroom:has(.editor:not([hidden])) .view-tools button {font-size:10px;gap:2px}
+  #soho .showroom:has(.editor:not([hidden])) #evidence {font-size:8px;letter-spacing:0;white-space:normal}
+  #soho .showroom:has(.editor:not([hidden])) #light-status {font-size:9px}
+}
+
+/* A touch target can be generous while the visible mark stays small. */
+#soho #points button {width:44px;height:44px;min-height:44px;min-width:44px}
+#soho #points button::before {width:17px;height:17px;background:#16241ecc;color:#fff0cb;border:1px solid #f4d6a9ba;box-shadow:0 1px 6px #23130330;font-size:14px;line-height:1;backdrop-filter:none}
+#soho #points button:is(:hover,:focus-visible,:active)::before {background:#f1dcba;color:#172119;transform:scale(1.14)}
+#soho #points button:is(:hover,:focus-visible)::after {font:500 12px/1.4 Manrope;padding:5px 8px;bottom:86%;background:#15221d}
+#soho #points button[data-part=lining]::after {top:86%;bottom:auto}
+#soho .object:has(#light-clock:not([hidden])) :is(#points,.maker-signature) {display:none}
+.maker-signature {display:none}
+@media (hover:none) {
+  #soho #points button:hover:not(:focus-visible)::after {content:none}
+}
+@media(max-width:800px) and (min-height:491px) {
+  #soho[data-editing=list] .object .maker-signature {display:block;position:absolute;right:11%;top:11%;width:23%;max-width:84px;opacity:.88;filter:brightness(0) invert(95%) sepia(12%);pointer-events:none}
+}
+@media(max-width:800px) {
+  #maker-note {padding-bottom:12px}
+}
+
+/* Let the list recede before it reaches the order summary. Keep extra end
+   padding so the last action always scrolls fully clear of the fade. */
+#soho .editor .edit-scroll {padding-bottom:24px;scroll-padding-bottom:24px;mask-image:linear-gradient(#000 calc(100% - 18px),transparent);-webkit-mask-image:linear-gradient(#000 calc(100% - 18px),transparent)}
+#soho .editor #choices .line:is(:focus-visible,:active) strong {color:var(--brass)}
+@media(min-width:801px) and (min-height:491px) {
+  #soho .editor .edit-scroll, #soho .editor .edit-bar {--inset:clamp(21px,2vw,30px)}
+}
+@media(prefers-contrast:more),(forced-colors:active) {
+  #soho .editor .edit-scroll {mask-image:none;-webkit-mask-image:none}
+}
+
+/* Keep the display face for the editor heading. The same upright numerals
+   carry the choice, comparison and order amounts throughout the studio. */
+#soho .editor #choices small,
+#soho .editor .hide-article h5,
+#soho .editor .house-stock>span,
+#soho .editor .hide-end {font-size:var(--caption);line-height:1.4}
+#soho .editor .hide-article h5 {letter-spacing:.025em;text-transform:none}
+#soho .editor #choices .hide-group button,
+#soho .editor #choices .hide-trigger {font-size:var(--support)}
+#soho .editor .hide-filters {justify-content:space-between}
+#soho .editor #choices .hide-filters button {font-size:var(--caption);flex:0 1 auto}
+#soho .editor .shade-row select {font-size:1rem}
+#soho .editor .hide-trigger strong {white-space:normal;text-overflow:clip;overflow-wrap:normal}
+#soho .editor #choices .hide-trigger small {white-space:normal;overflow-wrap:normal}
+#soho .editor .hide-group button span {min-width:0}
+#soho .editor .hide-bar {grid-template-columns:42% minmax(0,1fr)}
+#soho .editor .hide-trigger:has(.hide-sample,.dye-sample) {gap:5px;padding-inline:6px}
+#soho .editor .hide-trigger :is(.hide-sample,.dye-sample) {width:23px;height:32px}
+#soho .showroom:has(.editor:not([hidden])) .view-tools button {font-size:var(--caption);font-weight:500}
+#soho .showroom:has(.editor:not([hidden])) .view-tools #evidence {font-size:var(--caption);font-weight:600;letter-spacing:0;text-transform:none}
+#soho .showroom:has(.editor:not([hidden])) #light-status {font-size:.75rem}
+#soho .showroom:has(.editor:not([hidden])) #light-clock output {font-size:var(--caption)}
+#soho .showroom:has(.editor:not([hidden])) #light-clock output small {font-size:.75rem;white-space:normal}
+#soho .checkout :is(#route,#proposal-service,#proposal-price,#cost) {font:600 1.125rem/1.35 Manrope,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#soho .checkout #cost {font-size:1.25rem}
+#soho .checkout #cost small {font-size:.875rem}
+#soho .checkout :is(#timing,#proposal-terms,.move-meta,.fit-early button,.move-actions .plain) {font-size:.8125rem;line-height:1.45}
+#soho .checkout .move-head #proposal-delta {font-size:.8125rem;margin-right:0}
+#soho .checkout .move-head>span {font:inherit;display:flex;align-items:baseline;flex-wrap:wrap;justify-content:flex-end;column-gap:.5rem}
+#soho .checkout .move-actions .button {font-size:.75rem;letter-spacing:.07em}
+#soho .checkout #explore-terms button {font-size:inherit}
+@media(max-width:800px) {
+  #soho .checkout :is(#route,#proposal-service,#proposal-price) {font-size:1rem}
+  #soho .checkout .move-head {display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px}
+  #soho .checkout :is(#timing,#explore-name,#proposal-terms) {text-wrap:balance}
+  #soho .checkout .move-meta {gap:5px}
+  #soho .checkout .move-head #proposal-delta {font-size:.75rem}
+  #soho .checkout .move-actions .plain {white-space:normal}
+  #soho .checkout .move-actions .button {padding-inline:5px}
+}
+@media(max-width:370px), (min-width:801px) and (max-width:1170px), (max-height:490px) {
+  #soho .editor #choices .hide-filters button {font-size:.75rem}
+  #soho .editor #choices .hide-trigger {padding-inline:5px}
+  #soho .editor #choices .hide-trigger :is(.hide-sample,.dye-sample) {display:none}
+  #soho .editor #choices .hide-group button {font-size:.8125rem}
+  #soho .editor .hide-article > div {gap:6px}
+  #soho .editor #choices .hide-article > div button {gap:5px}
+}
+@media(max-width:370px) {
+  #soho .checkout :is(#route,#proposal-service,#proposal-price,#edit-price,#explore-name) {font-size:.9375rem}
+  #soho .checkout .move-meta, #soho .checkout .move-actions .plain {font-size:.75rem}
+  #soho .checkout .move-actions .button {letter-spacing:.035em}
+}
+
+/* Read the finish before examining the arch, even in a short viewport. */
+#soho .editor #choices [data-key=waist]:not(.full) strong {order:-1;margin-bottom:5px}
+#soho .editor #choices [data-key=waist] .tile {aspect-ratio:2}
+#soho .editor #choices [data-key=waist] svg {height:100%;width:100%}
+#soho[data-editing=waist] #pair>svg {width:100%;height:100%}
+
+/* One shared interior, with independent choices for coverage and colour. */
+.liner-choice {grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#duo .liner-choice button,#soho .editor .liner-choice button {
+  text-align:left;padding:9px;min-height:58px;line-height:1.35;font-size:14px;
+  border:1px solid var(--rule,var(--hair));border-radius:2px;background:transparent;
+}
+#duo .liner-choice button[aria-pressed=true],#soho .editor .liner-choice button[aria-pressed=true] {
+  border-color:var(--brass);box-shadow:inset 0 0 0 1px var(--brass)
+}
+.liner-choice small {display:block;font-size:13px;margin-top:3px}
+#soho .editor #choices .liner-note,#duo .liner-note {grid-column:1/-1;font-size:13px;line-height:1.45;min-height:2lh;margin:0;color:var(--muted)}
+#duo .liner-note {margin:9px 0}
+.lining-colour {display:block;grid-column:1/-1;font-size:14px;font-weight:600}
+#duo .lining-colour {margin-bottom:8px}
+@media(max-width:800px) {
+  /* The scroll pane already starts below the boot. An extra stage-sized
+     margin on a tile can cause the browser to scroll the whole document. */
+  #soho .editor #choices button {scroll-margin:4px}
+}
+#duo .duo-options[data-options=waist] strong {order:-1;margin-bottom:5px}
+
+#soho .editor .finish-note, #duo .finish-note {
+  grid-column:1/-1; font-size:.875rem; line-height:1.48; padding-top:6px;
+}
+#soho .editor .finish-note button, #duo .finish-note button {
+  display:inline-block; min-height:44px; padding:0; border:none;
+  color:inherit; text-decoration:underline; text-underline-offset:4px;
+  background:none; font-weight:600; white-space:nowrap;
+}

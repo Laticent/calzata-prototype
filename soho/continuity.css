@@ -1,0 +1,173 @@
+/* The photograph stays in the same optical frame at every layer depth. */
+.photo-stage { display:grid; grid-template:minmax(0,1fr)/minmax(0,1fr); min-width:0; min-height:0; isolation:isolate }
+#pair, .reveal-layer, #last-left, #last-right {isolation:isolate}
+#pair:has(>.shoe:only-child), #pair:has(>.shoe + .shoe) {filter:drop-shadow(0 24px 14px #0e1512a6)}
+#pair:has(>.shoe:only-child) .shoe svg, #pair:has(>.shoe + .shoe) .shoe svg {filter:none}
+#last-view>div>svg {left:0}
+#soho .canvas {touch-action:pan-y pinch-zoom}
+#soho #palette .house-stock button {height:40px;min-height:40px}
+#soho #palette .house-stock button :is(img,.sample-crop) {flex:none;align-self:center}
+.hide-trigger .sample-space {flex:none;position:relative;overflow:hidden;isolation:isolate;width:30px;height:36px}
+/* Both decoded layers occupy one fixed rectangle throughout the dissolve. */
+#soho #palette .sample-space > img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (max-width:400px) {
+  .hide-trigger .sample-space {width:21px;height:32px}
+}
+#soho #palette .hide-trigger {gap:7px;justify-content:flex-start}
+#soho #palette .hide-trigger .sample-space {flex:none}
+#soho #palette .hide-trigger>i {margin-left:auto}
+@media(max-width:360px){
+  #soho #palette .hide-trigger{gap:4px;padding-inline:5px}
+}
+/* Share the same slots for the existing purchase and preview controls. */
+#soho:has(.editor[hidden]) .checkout {
+  --action:clamp(220px,18vw,360px);
+  --line-price:1.125rem;
+  background:#ede7da;
+  box-shadow:none;
+}
+#soho:has(.editor[hidden]) .checkout :is(#route,#proposal-service,#cost,#proposal-price,#cost small) {
+  font:600 var(--line-price)/1.35 Manrope,system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+#soho:has(.editor[hidden]) .checkout :is([data-act=keep],[data-act=review]){
+  margin:0; width:var(--action);min-width:0;max-width:none;min-height:46px;
+  font-size:.75rem;line-height:1.3;letter-spacing:.07em;
+}
+#soho:has(.editor[hidden]) .checkout :is(#timing,#proposal-terms) {
+  text-align:left;max-width:none;line-height:1.45;
+}
+@media(min-width:1001px){
+  #soho:has(.editor[hidden]) .checkout .pay {gap:26px}
+  #soho:has(.editor[hidden]) .checkout #proposal .move-copy {display:contents}
+  #soho:has(.editor[hidden]) .checkout #proposal .move-head,
+  #soho:has(.editor[hidden]) .checkout #proposal .move-head>span,
+  #soho:has(.editor[hidden]) .checkout #proposal .move-actions {display:contents}
+  #soho:has(.editor[hidden]) .checkout #proposal:not([hidden]) {
+    display:grid;grid-template-columns:minmax(0,1fr) auto auto auto auto var(--action);
+    column-gap:26px;row-gap:0;align-items:center;
+  }
+  #proposal-service {grid-area:1/1}
+  #proposal-terms {grid-area:2/1}
+  #proposal-delta {grid-area:1/4/3}
+  #proposal-price {grid-area:1/5/3}
+  #proposal [data-act=restore]{grid-area:1/2/3}
+  #proposal [data-act=difference]{grid-area:1/3/3}
+  #proposal [data-act=keep]{grid-area:1/6/3}
+}
+@media(max-width:1000px){
+  #soho:has(.editor[hidden]) .checkout {
+    --line-price:1rem;
+    --action:min(55%,260px);
+    padding-top:9px;
+    padding-bottom:max(12px,env(safe-area-inset-bottom));
+    align-content:start;gap:0;
+  }
+  #soho:has(.editor[hidden]) .checkout:not(.previewing){
+    display:grid;
+    grid-template-columns:1fr auto;
+    grid-template-rows:22px minmax(22px,auto) auto;
+    align-items:center;
+  }
+  #soho:has(.editor[hidden]) .checkout:not(.previewing) :is(.pay,.terms){display:contents}
+  #soho:has(.editor[hidden]) #route {grid-area:1/1;justify-self:start}
+  #soho:has(.editor[hidden]) #cost {grid-area:1/2;justify-self:end}
+  #soho:has(.editor[hidden]) #timing {grid-area:2/1/3/3}
+  #soho:has(.editor[hidden]) .checkout .pay [data-act=review] {
+    grid-area:3/1/4/3;justify-self:end;margin-top:5px;
+  }
+  #soho:has(.editor[hidden]) #service-note:not(:empty){grid-area:4/1/5/3}
+  #soho:has(.editor[hidden]) .checkout #proposal .move-copy {gap:0}
+  #soho:has(.editor[hidden]) .checkout #proposal .move-head {min-height:22px;align-items:center;gap:4px}
+  #soho:has(.editor[hidden]) .checkout #proposal #proposal-terms {min-height:22px;align-content:center}
+  #soho:has(.editor[hidden]) .checkout #proposal .move-actions {
+    display:flex;justify-content:flex-start;margin-top:5px;gap:clamp(12px,4vw,22px)
+  }
+  #soho:has(.editor[hidden]) .checkout #proposal .move-actions [data-act=keep] {
+    margin-left:auto;flex:none;max-width:none;width:var(--action);min-height:46px;
+  }
+  #soho:has(.editor[hidden]) .checkout #proposal .move-actions .plain{min-width:44px}
+  #soho:has(.editor[hidden]) .checkout :is(#timing,#proposal-terms){font-size:.78125rem}
+}
+@media(max-width:390px){
+  #soho:has(.editor[hidden]) .checkout {--line-price:.9375rem}
+}
+@media(max-width:365px){
+  #soho:has(.editor[hidden]) .checkout {--action:51%;--line-price:.875rem}
+  #soho:has(.editor[hidden]) .checkout #proposal .move-actions {gap:8px}
+  #soho:has(.editor[hidden]) .checkout #proposal .move-head>span {gap:4px}
+  #soho:has(.editor[hidden]) .checkout #proposal #proposal-delta {font-size:.6875rem}
+  #soho:has(.editor[hidden]) .checkout :is(#timing,#proposal-terms){font-size:.75rem}
+}
+#soho #palette .sample-space {order:1;opacity:0}
+#soho #palette .sample-space.has-sample {opacity:1}
+#soho #palette .hide-trigger i {order:2}
+#soho:has(.editor[hidden]) .checkout .pay [data-act=review] {position:relative;justify-content:center}
+#soho:has(.editor[hidden]) .checkout .pay [data-act=review] span {position:absolute;right:12px}
+@media(max-width:365px){
+  #soho:has(.editor[hidden]) .checkout .pay [data-act=review] span {right:6px}
+  #soho:has(.editor[hidden]) .checkout :is([data-act=keep],[data-act=review]) {font-size:.6875rem}
+}
+@media(prefers-reduced-motion:no-preference){
+  #soho #palette .sample-space {transition:opacity 100ms ease-in-out}
+  @keyframes resolve-detail {from {opacity:.76} to {opacity:1}}
+  .reveal-options :is(.tile,.duo-art)>svg, :is(.pair-mini,.duo-whole,#last-grid button)>svg {animation:resolve-detail 100ms ease-out}
+}
+#soho:has(.editor[hidden]) .checkout #proposal .move-actions .button {min-height:46px}
+@media (min-width:1001px) {
+  #soho:has(.editor[hidden]) .checkout #proposal:not([hidden]) {
+    min-height:62px;grid-template-rows:24px minmax(19px,auto) 1fr;
+  }
+  #soho:has(.editor[hidden]) .checkout #proposal :is(.move-actions button,#proposal-delta,#proposal-price) {
+    grid-row:1/-1;align-self:center
+  }
+  #soho:has(.editor[hidden]) .checkout .terms {align-self:center;min-height:62px;justify-content:flex-start;gap:0}
+}
+@media (max-width:1000px) {
+  #soho:has(.editor[hidden]) .checkout.previewing {display:block}
+  #soho:has(.editor[hidden]) .checkout:not(.fit-first) #service-note {display:none}
+  #soho:has(.editor[hidden]) .checkout #timing {min-height:22px;align-content:center}
+}
+@container (max-width:315px) {
+  #soho #palette .hide-trigger {padding-inline:6px;gap:4px}
+  #soho #palette .hide-trigger .sample-space {width:18px;height:29px}
+}
+
+/* The title and material panel keep their natural heights. Only the space
+   available to the photograph can shrink. Reserve the complete purchase bar
+   using the small viewport, even with the browser controls expanded. */
+@media (max-width:800px) and (min-height:568px) and (max-height:839px),
+       (min-width:401px) and (max-width:800px) and (min-height:840px) and (max-height:855px) {
+  #soho .scene:has(.editor[hidden]) {
+    --tools-height:48px;
+    height:calc(100svh - var(--dock) + var(--tools-height));
+    grid-template-rows:auto minmax(0,1fr) var(--tools-height);
+  }
+  #soho .scene:has(.editor[hidden]) .showroom {
+    height:100%;margin-block:0;padding-bottom:7px;
+    grid-template-rows:auto minmax(0,auto) auto;
+    align-content:start;
+  }
+  #soho .showroom:has(.editor[hidden]) .object {
+    align-self:stretch;min-height:0;
+    grid-template-rows:minmax(0,auto) 44px;
+  }
+  #soho .showroom:has(.editor[hidden]) .canvas {
+    min-height:0;max-height:100%;
+  }
+}
+@media (max-width:800px) and (min-height:568px) and (max-height:715px) {
+  #soho .showroom:has(.editor[hidden]) .object {grid-template-rows:minmax(0,auto) 38px}
+}
+@media (max-width:800px) and (min-height:568px) and (max-height:669px) {
+  #soho .scene:has(.editor[hidden]) .mast {height:48px}
+  #soho .scene:has(.editor[hidden]) .mark {width:65px}
+  #soho .scene:has(.editor[hidden]) h1 {font-size:46px;margin-top:1px}
+}
+@media (max-width:800px) and (min-height:568px) and (max-height:610px) {
+  #soho .scene:has(.editor[hidden]) .kicker {display:none}
+  #soho .scene:has(.editor[hidden]) #palette {margin-block:3px}
+}
+@media (max-width:800px) and (max-height:567px) {
+  #soho:has(.editor[hidden]) .checkout {position:relative}
+}

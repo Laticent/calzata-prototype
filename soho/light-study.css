@@ -1,0 +1,8 @@
+.scene {position:relative;isolation:isolate}
+/* Keep the floor, backdrop and contact shadow in the same paint state.
+   Only the material and the marker respond to the lighting control. */
+#light-clock {isolation:isolate}
+:root[data-light="0"] .lit-study:not([data-optics]) {filter:url(#cast-0)}
+:root[data-light="2"] .lit-study:not([data-optics]) {filter:url(#cast-2)}
+:root[data-light="3"] .lit-study:not([data-optics]) {filter:url(#cast-3)}
+#study-label:not(:empty)::after {content:var(--light-name,none)}

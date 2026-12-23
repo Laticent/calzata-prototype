@@ -1,0 +1,63 @@
+/* The shell owns the space. Changing a material only fills existing slots. */
+#soho:has(.editor[hidden]) {
+  --dock:96px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto auto;
+}
+#soho .scene:has(.editor[hidden]) {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto auto minmax(48px,auto);
+  min-height:calc(100svh - var(--dock));
+  align-content:start;
+}
+#soho:has(.editor[hidden]) .checkout { min-height:var(--dock) }
+@media (min-width:801px) {
+  #soho .scene:has(.editor[hidden]) .showroom {
+    min-height:calc(100svh - var(--dock) - 142px);
+  }
+}
+@media (min-width:801px) and (max-width:1000px) {
+  #soho:has(.editor[hidden]) { --dock:128px }
+}
+@media (max-width:800px) {
+  #soho:has(.editor[hidden]) { --dock:calc(104px + max(12px,env(safe-area-inset-bottom))) }
+  #soho .scene:has(.editor[hidden]) .showroom {
+    display:grid;
+    grid-template:auto auto auto / minmax(0,1fr);
+    justify-items:center;
+  }
+  #soho .showroom:has(.editor[hidden]) > :is(.title,.object,.swatch-panel) {
+    grid-area:auto;
+    min-width:0;
+  }
+}
+@media (max-width:370px) {
+  #soho:has(.editor[hidden]) { --dock:calc(114px + max(12px,env(safe-area-inset-bottom))) }
+}
+#pair .preview-retry, .reveal-layer .preview-retry {
+  position:absolute;bottom:0;background:var(--paper);color:#26362c;
+  padding:6px 12px;pointer-events:auto;
+}
+
+/* Size the frame independently. The mask on the fourth shot follows the
+   intrinsic image rectangle, including on a short landscape viewport. */
+#photos[open] {
+  --controls:max(64px,4rem);
+  display:grid;
+  grid-template:minmax(0,1fr) var(--controls) / minmax(0,1fr);
+  height:min(92svh,calc(min(72svh,94vw,680px) + var(--controls)));
+  overflow:hidden;
+}
+.photo-stage img {
+  grid-area:1/1;
+  place-self:center;
+  width:auto;height:auto;
+  min-width:0;min-height:0;
+  max-width:100%;max-height:100%;
+  object-fit:contain;
+}
+#photos .lightbox-controls { display:flex;align-items:center;gap:6px }
+#photos .round { width:44px;height:44px;flex:none }
+#photo-name { min-width:0; flex:1; text-align:center; text-wrap:balance; line-height:1.3 }

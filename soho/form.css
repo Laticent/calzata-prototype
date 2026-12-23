@@ -1,0 +1,93 @@
+/* Edition 32. Selection, commercial terms and the decision each appear once. */
+#soho #proposal-title,#duo-title.visually-hidden {
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip-path:inset(50%); white-space:nowrap;
+}
+#soho .editor .edit-bar .finish::after {content:none}
+#soho .checkout #proposal .move-copy {display:flex;flex-direction:column;align-items:stretch;gap:3px;flex:1;min-width:0}
+#soho .checkout #proposal .move-head {display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;margin:0}
+#soho .checkout #proposal .move-head>span {display:flex;align-items:baseline;gap:7px;white-space:nowrap}
+#soho #proposal #proposal-delta {font-weight:650;color:#744d27}
+#soho .checkout #proposal .move-actions {display:flex;gap:18px;align-items:center}
+#soho .checkout #proposal .move-actions .plain {width:auto;min-width:44px;min-height:44px;padding:0;white-space:nowrap}
+#soho .checkout #proposal .move-actions .button {min-height:44px}
+#soho .checkout #proposal #proposal-terms {text-wrap:pretty}
+#soho #implication .text-link {display:inline-flex;align-items:center;min-height:44px;color:inherit}
+#soho #implication:has(.text-link) {padding-block:0}
+@media(max-width:1000px){
+  #soho .checkout #proposal {display:block}
+  #soho .checkout #proposal .move-actions {display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:clamp(13px,5vw,24px);margin-top:6px}
+  #soho .checkout #proposal .move-actions .button {width:100%;max-width:260px;justify-self:end;min-width:0}
+}
+@media(max-width:390px){
+  #soho #proposal :is(#proposal-service,#proposal-price) {font-size:.9375rem}
+  #soho .checkout #proposal .move-head {column-gap:4px}
+  #soho #proposal #proposal-delta {font-size:.75rem}
+}
+@media(max-width:355px){
+  #soho .checkout #proposal .move-actions {gap:12px}
+  #soho #proposal #proposal-price {font-size:.875rem}
+  #soho .checkout #proposal .move-actions .button {font-size:.6875rem}
+}
+/* Comparison opens on the objects. Both drafts keep their own editor and undo. */
+#duo #duo-overview {margin-right:auto;min-height:44px;font:27px/1.15 var(--serif);white-space:nowrap}
+#duo.studying .duo-work {display:flex;flex-direction:column;justify-content:center;min-height:0;background:var(--paper)}
+#duo.studying #duo-sides {grid-template-columns:repeat(2,minmax(0,1fr))}
+#duo.studying .side-card {display:grid;grid-template-rows:auto 1fr auto;align-content:start;background:none;border:none;padding:0 var(--pad);min-width:0}
+#duo.studying .side-card+.side-card {border-left:1px solid var(--rule)}
+#duo.studying #duo-sides [data-side] {display:flex;align-items:center;order:3;padding:0;height:auto;min-height:44px}
+#duo.studying .duo-edit {font:650 .875rem/1.4 Manrope,sans-serif;text-transform:none;letter-spacing:0;color:#77512e;text-decoration:underline;text-underline-offset:4px;margin-top:0}
+#duo.studying .duo-line {font:1.7rem/1.18 var(--serif);margin:0}
+#duo.studying .duo-amount {font-size:.875rem;margin-top:5px}
+#duo.studying #duo-sides small {position:static;line-height:1.55;font-size:.78rem;color:#544d41;padding-top:4px;order:2;pointer-events:auto}
+#duo.studying #duo-actions {display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:6px var(--pad) max(12px,env(safe-area-inset-bottom))}
+#duo.studying #duo-actions button {min-height:46px;color:var(--paper);background:#27382c;font-size:.875rem;font-weight:600}
+#duo.studying .duo-work {padding-block-start:22px}
+#duo #duo-note {line-height:1.35}
+@media(max-width:740px){
+ #duo.studying .duo-studio {flex:1;min-height:0;justify-content:space-evenly;padding:8px 0 12px}
+ #duo.studying .duo-work {flex:none;padding-top:18px}
+ #duo.studying .duo-studio #reveal {height:auto;flex:1;min-height:0;max-height:86vw;aspect-ratio:auto}
+ #duo.studying .duo-studio #duo-note {font-size:.75rem}
+ #duo.studying .duo-studio .duo-captions button {font-size:.875rem;min-height:52px}
+ #duo.studying .duo-studio .duo-captions span {font-size:.8125rem}
+ #duo.studying .duo-studio .duo-reference {min-height:40px}
+ #duo.studying .duo-line {font-size:clamp(1.35rem,6.7vw,1.9rem)}
+ #duo.studying #duo-sides small {font-size:.75rem}
+}
+@media(max-width:370px),(max-height:650px){
+ #duo #duo-overview {font-size:23px}
+ #duo.studying .duo-work {padding-top:12px}
+ #duo.studying .duo-studio {padding-block:0 4px}
+ #duo.studying .duo-amount {font-size:.8125rem}
+}
+@media(max-height:475px) and (max-width:740px){
+ #duo.studying .duo-studio {min-height:340px}
+}
+#soho[data-editing=waist] #implication {font-size:.8125rem;line-height:1.55}
+#soho #proposal #proposal-terms {overflow-wrap:normal}
+#soho #proposal .move-actions button {line-height:1.3}
+#duo #duo-sides .duo-whole {display:none}
+#duo.studying .duo-summary {display:grid;align-content:start}
+#duo.studying #duo-sides [data-side]:focus-visible .duo-edit {outline:2px solid #845f3e;outline-offset:1px}
+@media(min-width:741px){
+ #duo.studying #duo-sides .duo-whole {display:grid;place-items:center;order:-1;margin-bottom:16px;height:clamp(90px,10vw,130px)}
+ #duo.studying .duo-whole svg {width:100%;height:100%;max-height:clamp(90px,10vw,130px)}
+ #duo.studying #duo-actions {padding-top:14px}
+}
+@media(max-width:355px){
+ #soho[data-editing=waist] #implication,#soho .checkout #proposal #proposal-terms {font-size:.75rem}
+}
+/* Let long order terms set the height of both columns, including liner requests. */
+#duo:not(.studying) #duo-sides .side-card {
+  display:grid; grid-template-rows:1fr auto;
+}
+#duo:not(.studying) #duo-sides [data-side] {padding-bottom:0;min-height:44px;box-shadow:none}
+#duo:not(.studying) #duo-sides .side-card small {
+  position:static; font-size:.75rem; line-height:1.4;
+  margin:4px 5px 8px var(--pad); pointer-events:auto;
+}
+@media(max-width:370px){
+  #duo:not(.studying) #duo-sides .side-card small {font-size:.6875rem;margin-block:3px 6px}
+  #duo:not(.studying) #duo-sides .duo-line {margin-block:2px}
+}
