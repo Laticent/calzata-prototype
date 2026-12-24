@@ -12,29 +12,29 @@ const leatherBook=(()=>{
   const png=["plain5","suede8","suede9","museum3","museum9"];
   const featured=finishes.slice(0,4).map(o=>({...o}));
   const extras=[];
-  for(const [family,colours] of Object.entries(families)){
-    colours.forEach((colour,i)=>{
+  for(const [family,colors] of Object.entries(families)){
+    colors.forEach((color,i)=>{
       const key=family+(i+1);
       const tannery=family==="grain"?(i<2?annonay:""):family==="plain"&&i<3?annonay:zonta;
       const article=family==="plain"?(i<3?"Vocalou":"Plain Calf"):family==="grain"?articles[i]:family==="museum"?"Museum Calf":key==="suede3"?"Castorino":"Suede";
-      const title=colour+" "+(family==="grain"?article:family==="plain"?"Calf":family==="museum"?"Museum":"Suede");
-      const material={family,tannery,article,colour,position:i,swatch:"assets/leathers/"+key+(png.includes(key)?".png":".jpg")};
+      const title=color+" "+(family==="grain"?article:family==="plain"?"Calf":family==="museum"?"Museum":"Suede");
+      const material={family,tannery,article,color,position:i,swatch:"assets/leathers/"+key+(png.includes(key)?".png":".jpg")};
       const existing={plain1:2,suede3:0}[key];
       if(existing!==undefined)Object.assign(featured[existing],material);
       else extras.push({...material,title,value:key});
     });
   }
-  Object.assign(featured[1],{family:"suede",tannery:zonta,article:"Suede",colour:"Brown"});
-  Object.assign(featured[3],{family:"museum",tannery:zonta,article:"Museum Calf",colour:"Brown"});
-  const patina=patinas.map(o=>({...o,family:"patina",article:"Hand patina",colour:o.title,tannery:""}));
+  Object.assign(featured[1],{family:"suede",tannery:zonta,article:"Suede",color:"Brown"});
+  Object.assign(featured[3],{family:"museum",tannery:zonta,article:"Museum Calf",color:"Brown"});
+  const patina=patinas.map(o=>({...o,family:"patina",article:"Hand patina",color:o.title,tannery:""}));
   const all=[...featured,...patina,...extras];
-  const groups=[annonay,zonta,"Tannery on enquiry","Patina service"];
+  const groups=[annonay,zonta,"Tannery on inquiry","Patina service"];
   const articleNames={Vocalou:"Vocalou calf",Castorino:"Castorino suede",G02:"G02 grain",G05:"G05 grain"};
   const articleName=o=>articleNames[o.article]||o.article;
   const sortOrder=["plain","suede","museum","grain","patina"];
-  const group=o=>o.tannery||(o.family==="patina"?"Patina service":"Tannery on enquiry");
-  const describe=o=>[o.tannery,o.article,o.request?'On enquiry':''].filter(Boolean).join(" · ");
-  const label=o=>[o.title,o.tannery,o.request?"On enquiry":"",o.title.endsWith(o.article)?"":o.article].filter(Boolean).join(" · ");
+  const group=o=>o.tannery||(o.family==="patina"?"Patina service":"Tannery on inquiry");
+  const describe=o=>[o.tannery,o.article,o.request?'On inquiry':''].filter(Boolean).join(" · ");
+  const label=o=>[o.title,o.tannery,o.request?"On inquiry":"",o.title.endsWith(o.article)?"":o.article].filter(Boolean).join(" · ");
   function sample(o){
     if(o.swatch)return '<img class="hide-sample" alt="" src="'+o.swatch+'">';
     if(o.palette)return '<img class="hide-sample" alt="" src="assets/patinas/'+o.value+'-sample.webp">';
@@ -43,10 +43,10 @@ const leatherBook=(()=>{
   // Every instance owns its open state. Browsing a group leaves the boot alone.
   const opened=new Map();
   let shade='';
-  const colourGroups={
+  const colorGroups={
     Black:/black/i, Brown:/brown|walnut|umber|tobacco|chocolate|mink|cognac|chestnut|fox|tan/i,
     Blue:/blue|navy/i, Red:/cherry|plum|burgundy|oxblood|parisian/i,
-    Green:/olive|green/i, Grey:/pewter|steel|silver|graphite/i, Purple:/violet|aubergine/i
+    Green:/olive|green/i, Gray:/pewter|steel|silver|graphite/i, Purple:/violet|aubergine/i
   };
   const matches=(o,f)=> (o.swatch||o.palette) && (f==="all"||o.family===f);
   function setOpen(id,flag,filter="all"){
@@ -66,7 +66,7 @@ const leatherBook=(()=>{
       return '<button '+selector(o)+' title="'+details+'" aria-label="'+details+'">'+chip+'</button>';
     }).join("");
     const showDetails=custom&&id!=="main";
-    const title=showDetails?current.colour:"Leather & Patina";
+    const title=showDetails?current.color:"Leather & Patina";
     const subtitle=showDetails?current.article:(line(s)==="artisanal"?"Artisanal":"Made to Order");
     const control='<div class="hide-bar"><div class="house-stock"><span>House Leathers</span><div>'+rtw+'</div></div>'+
      '<button class="hide-trigger" data-book="'+id+'" aria-controls="'+id+'-leathers" aria-expanded="'+expanded+'">'+(id==="main"?'<span class="sample-space" aria-hidden="true"></span>':custom?sample(current):"")+'<span><small>'+subtitle+'</small><strong>'+title+'</strong></span><i aria-hidden="true"></i></button></div>';
@@ -74,10 +74,10 @@ const leatherBook=(()=>{
     if(expanded){
       const filters={all:"All",plain:"Plain calf",suede:"Suede",museum:"Museum",grain:"Grain",patina:"Patina"};
       body='<div class="hide-filters">'+Object.entries(filters).map(([k,v])=>'<button data-filter-hide="'+k+'" aria-pressed="'+(k===filter)+'">'+v+'</button>').join("")+'</div>';
-      const shades=Object.keys(colourGroups).filter(key=>all.some(o=>matches(o,filter)&&colourGroups[key].test(o.colour)));
-      body+='<div class="hide-end shade-row"><select aria-label="Filter by colour"><option value="">All colours</option>'+shades.map(key=>'<option '+(key===shade?'selected':'')+'>'+key+'</option>').join('')+'</select><button type="button" class="text-link" data-request="leather">Enquire About Another Leather</button></div>';
+      const shades=Object.keys(colorGroups).filter(key=>all.some(o=>matches(o,filter)&&colorGroups[key].test(o.color)));
+      body+='<div class="hide-end shade-row"><select aria-label="Filter by color"><option value="">All colors</option>'+shades.map(key=>'<option '+(key===shade?'selected':'')+'>'+key+'</option>').join('')+'</select><button type="button" class="text-link" data-request="leather">Inquire About Another Leather</button></div>';
       for(const name of groups){
-        const items=all.filter(o=>matches(o,filter)&&group(o)===name&&(!shade||colourGroups[shade].test(o.colour))).sort((a,b)=>sortOrder.indexOf(a.family)-sortOrder.indexOf(b.family)||a.position-b.position);
+        const items=all.filter(o=>matches(o,filter)&&group(o)===name&&(!shade||colorGroups[shade].test(o.color))).sort((a,b)=>sortOrder.indexOf(a.family)-sortOrder.indexOf(b.family)||a.position-b.position);
         if(!items.length)continue;
         const byArticle=new Map();
         for(const o of items){
@@ -85,20 +85,20 @@ const leatherBook=(()=>{
           byArticle.get(o.article).push(o);
         }
         body+='<section class="hide-group"><h4>'+name+'</h4><div class="hide-articles">';
-        for(const [article,colours] of byArticle){
-          body+='<section class="hide-article"><h5>'+(articleNames[article]||article)+'</h5><div>'+colours.map(o=>{
+        for(const [article,colors] of byArticle){
+          body+='<section class="hide-article"><h5>'+(articleNames[article]||article)+'</h5><div>'+colors.map(o=>{
             const nextService=line(nextPair("upper",o.value,s));
             const service=nextService!==line(s)?services[nextService]:"";
-            return '<button '+selector(o)+' aria-label="'+label(o)+(service?" · "+service:"")+'">'+sample(o)+'<span><strong>'+o.colour+'</strong>'+(o.request?'<small>On enquiry</small>':nextService==='rtw'?'<small>House Spec</small>':'')+'</span></button>';
+            return '<button '+selector(o)+' aria-label="'+label(o)+(service?" · "+service:"")+'">'+sample(o)+'<span><strong>'+o.color+'</strong>'+(o.request?'<small>On inquiry</small>':nextService==='rtw'?'<small>House Spec</small>':'')+'</span></button>';
           }).join("")+'</div></section>';
         }
         body+='</div></section>';
       }
-      body+='<div class="hide-end">Colours are illustrative. We confirm the price in your quote.</div>';
+      body+='<div class="hide-end">Colors are illustrative. We confirm the price in your quote.</div>';
     }
-    const info=id==="editor"&&!expanded?'<p class="leather-origin">'+[current.colour,articleName(current),current.tannery||(current.palette?'Patina service':'Tannery on enquiry')].join(' · ')+'</p>':id==="duo"&&!expanded?
-      '<div class="sample-info">'+sample(current)+'<div><small>'+describe(current)+'</small><strong>'+current.colour+'</strong><small>'+
-      (current.palette?"Hand patina colour study":current.swatch?"Yearn leather swatch":"SoHo product photograph")+'</small></div></div>':"";
+    const info=id==="editor"&&!expanded?'<p class="leather-origin">'+[current.color,articleName(current),current.tannery||(current.palette?'Patina service':'Tannery on inquiry')].join(' · ')+'</p>':id==="duo"&&!expanded?
+      '<div class="sample-info">'+sample(current)+'<div><small>'+describe(current)+'</small><strong>'+current.color+'</strong><small>'+
+      (current.palette?"Hand patina color study":current.swatch?"Yearn leather swatch":"SoHo product photograph")+'</small></div></div>':"";
     const pop='<div class="hide-pop" id="'+id+'-leathers" '+(expanded?"":"hidden")+'>'+body+'</div>';
     const panel=id==='main'&&expanded?
       '<div class="material-sheet" role="region" aria-label="Leather and patina"><div class="material-heading">Leather &amp; Patina<button type="button" aria-label="Close leather selection">×</button></div>'+pop+'</div>':pop;
@@ -116,7 +116,7 @@ const leatherBook=(()=>{
     const top=pane.getBoundingClientRect().top+pane.clientTop+inset;
     const space=pane.clientHeight-inset-row.height;
     if(row.top>=top&&row.top<=top+space)return;
-    // Include preceding colours from this article where they fit. Snap to a
+    // Include preceding colors from this article where they fit. Snap to a
     // row boundary so the sticky heading doesn't cut through a swatch.
     const firstVisible=row.top-Math.max(0,space/2);
     const rows=Array.from(selected.parentElement.children,b=>b.getBoundingClientRect().top);
@@ -165,9 +165,9 @@ const leatherBook=(()=>{
       redraw();
       root.querySelector(".hide-trigger")?.focus({preventScroll:true});
     };
-    const colours=pop.querySelector('.shade-row select');
-    if(colours)colours.onchange=()=>{
-      shade=colours.value;
+    const colors=pop.querySelector('.shade-row select');
+    if(colors)colors.onchange=()=>{
+      shade=colors.value;
       redraw();
       root.querySelector('.shade-row select').focus({preventScroll:true});
     };

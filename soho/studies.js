@@ -73,7 +73,7 @@ const soles = [
 ];
 
 const waists = [
-  { value: "fiddleback", title: "Fiddleback waist", description: "A raised ridge down the centre", waist: "fiddleback" },
+  { value: "fiddleback", title: "Fiddleback waist", description: "A raised ridge down the center", waist: "fiddleback" },
   { value: "round", title: "Round waist", description: "A smooth curve from side to side", waist: "round" },
 ];
 

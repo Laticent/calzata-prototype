@@ -24,7 +24,7 @@ const advice=(()=>{
     return notes.join(' ');
   }
   const fitSummary=s=>{
-    find('#fit-warning').textContent=caution(s)||'The outlines below show how the toes differ. Tell us how your favourite pair fits and we can help with heel hold and instep room.';
+    find('#fit-warning').textContent=caution(s)||'The outlines below show how the toes differ. Tell us how your favorite pair fits and we can help with heel hold and instep room.';
   };
   // Only an explicit, self-reported fit belongs in the fast path.
   const fits=new Map(), fitKey='soho.lustre.fit.';
@@ -84,7 +84,7 @@ const advice=(()=>{
     let title='Where we’d start', part='last', action='Explore Toe Shapes', text=[];
     if(wear==='daily')text.push('For everyday wear, we’d start with a house leather and a sole that suits your usual walk.');
     if(wear==='smart')text.push('Our Black Calf pair has a dark edge that gives a clean, continuous line under tailored trousers.');
-    if(wear==='wet')text.push('For wet streets, we favour a full rubber sole. Topy covers just the forefoot. Both leave the upper exposed to rain.');
+    if(wear==='wet')text.push('For wet streets, we favor a full rubber sole. Topy covers just the forefoot. Both leave the upper exposed to rain.');
     if(wear==='smart'){part='upper';action='Explore Leathers';title='Consider Black Calf'}
     if(wear==='wet'){part='sole';action='Compare Sole Options';title='Look underfoot first'}
     if(priority==='care'){
@@ -97,12 +97,12 @@ const advice=(()=>{
     }
     if(priority==='time'||priority==='returns'){
       title='Start with House Spec';action='Compare Services';part='services';
-      text.push(priority==='time'?'Our lead time is 25–30 days for both House Spec and Made to Order. For Made to Order, allow 4–6 weeks for delivery.':'House Spec gives you 14 days to return an unworn pair with authorisation. Custom pairs are final sale.');
+      text.push(priority==='time'?'Our lead time is 25–30 days for both House Spec and Made to Order. For Made to Order, allow 4–6 weeks for delivery.':'House Spec gives you 14 days to return an unworn pair with authorization. Custom pairs are final sale.');
       if(wear==='wet')text.push('Adding rubber makes this a custom order. We can help with sizing first.');
     }
     if(priority==='returns'&&line(s)!=='rtw'){
       title='Keep the option to return';
-      text=['Your '+services[line(s)]+' design is final sale. The '+value('upper',readyPair())+' house pair keeps the 14-day return window for unworn boots with authorisation.'+(wear==='wet'?' Its leather sole leaves the forefoot exposed. Adding rubber makes it a custom order.':'')];
+      text=['Your '+services[line(s)]+' design is final sale. The '+value('upper',readyPair())+' house pair keeps the 14-day return window for unworn boots with authorization.'+(wear==='wet'?' Its leather sole leaves the forefoot exposed. Adding rubber makes it a custom order.':'')];
     }else if(priority==='time'&&s.waist){
       title='A shorter lead time';
       text=['We allow about six months for Artisanal. With a standard waist, our estimated lead time is '+terms({...s,waist:''}).split(' · ')[0]+'. Share your deadline and we can check delivery.'];
@@ -130,7 +130,7 @@ const advice=(()=>{
     const s=subject?.pair||pair;
     const r=fitOnly?null:recommendation(s), guard=fitOnly||concern(s)||!!fittingBook.count;
     const fitCopy=caution(s)||'Our shoemakers can help you choose a size and width for the '+s.last.toUpperCase()+' last.';
-    const email='<a class="button" id="fit-mail" href="'+draft()+'">Draft a Fit Enquiry <span class="diagonal-arrow" aria-hidden="true"></span></a><small>Review your design, fit notes and any reference pairs in your email app before sending.</small>';
+    const email='<a class="button" id="fit-mail" href="'+draft()+'">Draft a Fit Inquiry <span class="diagonal-arrow" aria-hidden="true"></span></a><small>Review your design, fit notes and any reference pairs in your email app before sending.</small>';
     find('#answer').innerHTML=(guard?'<h3>'+(concern(s)?'Check the fit first':'A fitting with Yearn')+'</h3><p>'+fitCopy+'</p>'+email:'')+
       (!fitOnly&&(!guard||state.wear||state.priority)?'<h3>'+r.title+'</h3><p>'+r.text+'</p><button class="'+(guard?'plain text-link':'button')+'" data-explore="'+r.part+'">'+r.action+' →</button>':'');
     find('#fit-input').hidden=false;
@@ -191,20 +191,20 @@ const advice=(()=>{
   });
 
   const leatherNotes={
-    suede:[['The nap','Run a brush over suede and the colour shifts as the fibres turn.'],['How we’d wear it','We like the soft surface against flannel or dark denim. Smooth calf is easier to wipe clean.']],
+    suede:[['The nap','Run a brush over suede and the color shifts as the fibers turn.'],['How we’d wear it','We like the soft surface against flannel or dark denim. Smooth calf is easier to wipe clean.']],
     plain:[['The shine','Smooth calf takes a polish beautifully. The curve of the toe catches the light first.'],['How we’d wear it','With tailoring, we pair black calf with a dark sole edge. For a softer finish, try suede.']],
     grain:[['The texture','Raised grain breaks up reflections across the vamp and helps small marks blend in.'],['How we’d wear it','We like the relief of grain against heavier cloth. For an even shine, choose smooth calf.']],
     museum:[['The hide','Clouds of light and dark run through museum calf. Their pattern is unique to each hide.'],['Choosing a shade','Choose museum calf for the variation. For a closer match to a particular shade, we recommend plain calf.']],
-    patina:[['The colour','We build the colour by hand, working deeper tones into the toe. Each pair takes the dye a little differently.'],['Your finish','This illustration shows the direction of the colour. Tell us which tones you like and we can discuss the finish with you. Hand patina is a custom choice.']]
+    patina:[['The color','We build the color by hand, working deeper tones into the toe. Each pair takes the dye a little differently.'],['Your finish','This illustration shows the direction of the color. Tell us which tones you like and we can discuss the finish with you. Hand patina is a custom choice.']]
   };
   function detail(k,s){
     const notes=find('#detail-notes');
     notes.hidden=!k||k==='list';if(notes.hidden)return;
-    const waist=s.waist==='fiddleback'?'A ridge runs down the centre of your fiddleback waist, catching the light along its crest.':s.waist==='round'?'Your round waist curves smoothly from side to side.':s.sole==='vibram'?'The full Vibram rubber sole takes a standard or round waist. For a fiddleback, choose leather, JR or Vibram Topy.':'A round waist curves smoothly from side to side. A fiddleback rises to a ridge down the centre.';
+    const waist=s.waist==='fiddleback'?'A ridge runs down the center of your fiddleback waist, catching the light along its crest.':s.waist==='round'?'Your round waist curves smoothly from side to side.':s.sole==='vibram'?'The full Vibram rubber sole takes a standard or round waist. For a fiddleback, choose leather, JR or Vibram Topy.':'A round waist curves smoothly from side to side. A fiddleback rises to a ridge down the center.';
     const entries={
       upper:leatherNotes[topLayer(s).family],
       last:[['The shape','Stay with a last you know fits unless you want a different shape or need more room. The last sets the outline and the space above and across your foot.'],['Your fit','Tell us where you feel pressure in your current pair. We can use that as a guide to instep height, forefoot room and heel hold.']],
-      lining:[['Inside your boot','We use vegetable-tanned leather for both the upper lining and the sock liner underfoot.'],['Underfoot','Keep the half liner to feel the leather insole under your forefoot. Ask for a full liner for one continuous surface from heel to toe.'],['Choosing a colour','A close match carries the colour of the upper inside. A contrast gives you a flash of colour as you slip the boot off. Both feel the same underfoot.']],
+      lining:[['Inside your boot','We use vegetable-tanned leather for both the upper lining and the sock liner underfoot.'],['Underfoot','Keep the half liner to feel the leather insole under your forefoot. Ask for a full liner for one continuous surface from heel to toe.'],['Choosing a color','A close match carries the color of the upper inside. A contrast gives you a flash of color as you slip the boot off. Both feel the same underfoot.']],
       sole:[['On dry days','Choose the standard leather sole for a clean profile. We suggest JR when you specifically want oak-bark tanned leather.'],['On wet streets','Vibram Topy protects the leather forepart with a fine rubber sheet. Choose the studded Vibram sole for full rubber coverage.']],
       edge:[['The outline','The edge runs along the sole and around the heel. A natural edge picks out the curve of the boot.'],['With tailoring','We like a dark edge with a dark upper. The eye follows the leather all the way to the ground.']],
       heel:[['The profile','A straight heel falls almost vertically. As we taper the heel, the base draws in and looks lighter.'],['The fit','The last determines how the boot holds your heel. The shape of the heel stack is a matter of style.'],['The back seam','A seamless heel refers to the leather above the heel stack. We can explore that detail with you separately.']],

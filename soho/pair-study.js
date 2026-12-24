@@ -252,7 +252,7 @@ window.sohoComparison=(()=>{
       upper:[...new Set(drafts.map(evidenceFor))].join(" · "),
       lining:drafts.some(s=>!s.lining)?"House lining shown in natural for illustration.":"Lining and sock liner illustration.",
       sole:"Outsole illustration.",waist:"Waist and outsole illustration.",last:"Toe shape illustration.",
-      edge:"Edge colour study.",heel:"Heel profile study.",extras:camera==="interior"?"Shoe tree cutaway. See Sole for toe plates.":"Toe plates shown on the sole."
+      edge:"Edge color study.",heel:"Heel profile study.",extras:camera==="interior"?"Shoe tree cutaway. See Sole for toe plates.":"Toe plates shown on the sole."
     };
     find("#duo-note").classList.toggle("sample",macro);
     find("#duo-note").textContent=macro?"Yearn leather samples":note[part];
@@ -282,7 +282,7 @@ window.sohoComparison=(()=>{
         summary.append(button.querySelector(".duo-line"),button.querySelector(".duo-amount"));
         card.prepend(summary);
       }
-      button.nextElementSibling.innerHTML=commitment.timing(line(s),i?"b":"a")+(linerRequest(s)?" · Liner on enquiry":"");
+      button.nextElementSibling.innerHTML=commitment.timing(line(s),i?"b":"a")+(linerRequest(s)?" · Liner on inquiry":"");
     });
     find("#duo-undo").disabled=!history[side].length;
     const isSaved=saved.some(s=>same(s,drafts[side]));
@@ -319,7 +319,7 @@ window.sohoComparison=(()=>{
     return (part==="lining"?linerChoices(s,true):"")+'<div class="duo-options" data-options="'+part+'">'+html+'</div>'+workshop.finishNote(part,s,true)+(extra?'<p>'+extra+'</p>':"");
   }
   function differences(){
-    const specs=(s,side)=>[["Service",services[line(s)]],["Price",cost(s)+(patinaRequest(s)?" · Patina on enquiry":"")],["Lead time",terms(s).split(" · ")[0]],["Returns",line(s)==="rtw"?"14-day returns":commitment.link(side)],...rows(s),["Outsole stitching",workshop.spi(s)]];
+    const specs=(s,side)=>[["Service",services[line(s)]],["Price",cost(s)+(patinaRequest(s)?" · Patina on inquiry":"")],["Lead time",terms(s).split(" · ")[0]],["Returns",line(s)==="rtw"?"14-day returns":commitment.link(side)],...rows(s),["Outsole stitching",workshop.spi(s)]];
     const right=specs(drafts[1],"b");
     const rowsHtml=specs(drafts[0],"a").map(([k,v],i)=>{
       if(i>=4&&v===right[i][1])return "";
@@ -328,7 +328,7 @@ window.sohoComparison=(()=>{
       return '<tr><th scope="row">'+label+'</th><td>'+v+'</td><td>'+right[i][1]+'</td></tr>';
     }).join("");
     const diff=delta(...drafts);
-    const title=same(...drafts)?"Identical pairs":drafts.some(patinaRequest)?"Patina price on enquiry":diff?"Pair B  "+diff+" USD":drafts.some(linerRequest)?"Liner price on enquiry":"Same starting price";
+    const title=same(...drafts)?"Identical pairs":drafts.some(patinaRequest)?"Patina price on inquiry":diff?"Pair B  "+diff+" USD":drafts.some(linerRequest)?"Liner price on inquiry":"Same starting price";
     return decision.summary(drafts)+'<h3>'+title+'</h3><table><thead><tr><th></th><th>Pair A</th><th>Pair B</th></tr></thead><tbody>'+rowsHtml+'</tbody></table><p>Custom prices are estimates. We confirm the final price in your quote.</p>'+concierge.tools('comparison');
   }
   function loadList(){

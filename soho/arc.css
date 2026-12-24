@@ -116,7 +116,7 @@ html:has(.material-sheet) {overflow:hidden}
   #soho .object .view-tools #lighting {gap:4px}
 }
 
-/* The filled sun and the caption signal a simulation even without colour.
+/* The filled sun and the caption signal a simulation even without color.
    Both stay within the original toolbar footprint. */
 #lighting[data-index="0"] {--sun:#d5eeff}
 #lighting[data-index="2"] {--sun:#ffcc72}

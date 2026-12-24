@@ -45,7 +45,7 @@ const commitment=(()=>{
       'For your Artisanal pair, we shape the waist by hand and finish the sole to the design you approve.':
       'With Made to Order (MTO), you choose the leather, shape and finish. We craft your SoHo to the specifications you approve.';
     const variation=find('#commission-variation');
-    variation.textContent=({museum:'The pattern of light and dark tones in museum calf varies from one hide to the next.',patina:'We apply the patina by hand, so the colour varies from pair to pair. Ask us for a colour reference.'})[material.family]||'';
+    variation.textContent=({museum:'The pattern of light and dark tones in museum calf varies from one hide to the next.',patina:'We apply the patina by hand, so the color varies from pair to pair. Ask us for a color reference.'})[material.family]||'';
     variation.hidden=!variation.textContent;
     find('#commission-fit-title').textContent=variation.hidden?'Your Fit':'Your Fit and Finish';
     fit(s);

@@ -12,8 +12,8 @@
 .showroom:has(.editor:not([hidden])) .view-tools, .showroom:has(.editor[hidden])+.tools .editor-compare {display:none}
 .scene:has(.editor[hidden]):has([data-act=undo][hidden]) .tools {visibility:hidden}
 #soho .tools{min-height:48px}
-#soho .colour{grid-template-columns:minmax(0,55fr) minmax(0,45fr);grid-template-rows:clamp(25px,9cqi,36px) 1.5em;gap:4px}
-.colour>*,.hide-trigger :is(small,strong),#proposal-title,.duo-captions span {min-width:0;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#soho .color{grid-template-columns:minmax(0,55fr) minmax(0,45fr);grid-template-rows:clamp(25px,9cqi,36px) 1.5em;gap:4px}
+.color>*,.hide-trigger :is(small,strong),#proposal-title,.duo-captions span {min-width:0;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
 #soho #story{font-size:13px;line-height:1.5;min-height:3em;max-width:none}
 #soho .explore {flex-wrap:nowrap;gap:4px}
 #soho .explore button{font-size:clamp(11px,3.65cqi,13px);min-height:44px;white-space:nowrap}

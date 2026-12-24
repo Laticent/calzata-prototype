@@ -20,23 +20,23 @@ const parts = {
   waist:["Waist",waists,"Choose how the leather curves under the arch. We shape both by hand for Artisanal."],
   extras:["Protection & Care",[],"A brass plate protects the tip of a leather sole. Shoe trees help the upper keep its shape."]
 };
-// Lining colour and coverage share one cutaway and remain independent specifications.
+// Lining color and coverage share one cutaway and remain independent specifications.
 const specsByPart={...parts,sock:["Sock Liner",workshop.liners]};
 const get = (part,s) => specsByPart[part][1].find(opt=>opt.value===s[part]);
 const value = (part,s) => get(part,s)?.title ?? (part==="waist" ? "Standard waist" : "House lining");
 const fields = Object.keys(parts).filter(key=>key!=="extras").flatMap(k=>k==="lining"?[k,"sock"]:[k]);
 const linerRequest=s=>!!get("sock",s).request;
 const patinaRequest=s=>!!topLayer(s).request;
-const linerLabel=s=>value("sock",s)+(linerRequest(s)?" · On enquiry":"");
+const linerLabel=s=>value("sock",s)+(linerRequest(s)?" · On inquiry":"");
 function linerChoices(s,compare=false){
   const options=workshop.liners.map(o=>{
     const attrs=compare?'data-choice="sock" data-val':'data-key="sock" data-value';
-    const note=o.request?'On enquiry':o.value===stock.sock?'Standard':'Made to Order';
+    const note=o.request?'On inquiry':o.value===stock.sock?'Standard':'Made to Order';
     return '<button '+attrs+'="'+o.value+'" aria-pressed="'+(s.sock===o.value)+'"><strong>'+o.title+'</strong><small>'+o.coverage+' · '+note+'</small></button>';
   }).join("");
   return '<div class="liner-choice" role="group" aria-label="Sock liner length">'+options+'</div>'+
     '<p class="liner-note">'+(linerRequest(s)?'We’ll confirm availability and price with your quote.':'The half liner leaves the leather insole exposed under your forefoot.')+'</p>'+
-    '<strong class="lining-colour">Lining Colour</strong>';
+    '<strong class="lining-color">Lining Color</strong>';
 }
 const changes = s=>fields.filter(k=>s[k]!==stock[k]);
 function housePair(upper) {
@@ -112,7 +112,7 @@ function resolvePreview(keep) {
 function undo(){
   const previous=undoStack.pop();
   if(!previous)return;
-  // Within a kept service, undoing a colour should never ask for consent again.
+  // Within a kept service, undoing a color should never ask for consent again.
   const alreadyKept=!pending() && line(previous.pair)===line(pair);
   pair=previous.pair;
   previews=alreadyKept?[]:previous.previews;
@@ -143,7 +143,7 @@ function renderProposal(){
   if(showExplore){
     find('#explore-name').textContent=services[line(pair)];
     find('#edit-price').textContent=cost(pair)+' USD';
-    find('#explore-terms').innerHTML=line(pair)==='rtw'?'Made in 25–30 days · 14-day returns':commitment.timing(line(pair))+(linerRequest(pair)?' · Liner on enquiry':'');
+    find('#explore-terms').innerHTML=line(pair)==='rtw'?'Made in 25–30 days · 14-day returns':commitment.timing(line(pair))+(linerRequest(pair)?' · Liner on inquiry':'');
   }
   if(!base){
     if(advice.concern(pair))find('#service-note').textContent='We can help with size and width.';
@@ -151,13 +151,13 @@ function renderProposal(){
   }
   const diff=price(pair)-price(base);
   find("#proposal-title").textContent=trigger(base,pair);
-  find("#proposal-delta").textContent=diff ? (diff>0?"+":"−")+"$"+Math.abs(diff)+" est." : linerRequest(pair)||patinaRequest(pair)||patinaRequest(base)?"On enquiry":"Same price";
+  find("#proposal-delta").textContent=diff ? (diff>0?"+":"−")+"$"+Math.abs(diff)+" est." : linerRequest(pair)||patinaRequest(pair)||patinaRequest(base)?"On inquiry":"Same price";
   find("#proposal-service").textContent=services[line(pair)];
   find("#proposal-price").textContent=cost(pair)+" USD";
   const lead=terms(pair).split(" · ")[0];
   find("#proposal-terms").innerHTML=lead+' · '+commitment.link()+(line(previews[0])==='rtw'?' replaces 14-day returns':'');
-  if(patinaRequest(pair)&&diff)find('#proposal-terms').append(' · Patina on enquiry');
-  if(linerRequest(pair)&&diff)find('#proposal-terms').append(' · Liner on enquiry');
+  if(patinaRequest(pair)&&diff)find('#proposal-terms').append(' · Patina on inquiry');
+  if(linerRequest(pair)&&diff)find('#proposal-terms').append(' · Liner on inquiry');
   const risk=advice.concern(pair);
   find('#proposal').classList.toggle('fit-first',risk);
   if(risk || (!advice.known(pair) && (active==="last" || pair.last!==base.last)))find('#proposal-terms').insertAdjacentHTML('beforeend','<span class="fit-early"><button data-advice="fit" class="plain text-link">'+(risk?'Check '+pair.last.toUpperCase()+' Fit':'New to '+pair.last.toUpperCase()+'? Check My Fit')+'</button></span>');
@@ -233,24 +233,24 @@ function renderSpecifications(){
   const fitWidth=narrow?"F only":size||widthChosen?(selectedWidth==="E"?"E · Standard":"F · Wide"):"E · Standard / F · Wide";
   const veg="Vegetable-tanned leather";
   const lining=s.lining?value("lining",s)+" · "+veg:veg;
-  const leather=upper.palette?upper.colour+" patina":upper.title;
+  const leather=upper.palette?upper.color+" patina":upper.title;
   const article=upper.palette?"Patina Calf":upper.article;
   const explain=find("#translate").getAttribute("aria-expanded")==="true";
   document.title="SoHo · "+leather+" · Yearn Shoemaker";
   find("#spec-context").textContent=(pending()?"Preview":"Your pair")+" · "+services[line(s)];
   const specs=[
-    ["Upper",leather,upper.request?"Colour study on enquiry. We’ll confirm the finish and price.":upper.palette?"We build up the colour by hand. Each pair varies slightly.":"The outer leather of the boot."],
-    ["Tannery",upper.tannery||"On enquiry","The workshop that prepared the leather."],
+    ["Upper",leather,upper.request?"Color study on inquiry. We’ll confirm the finish and price.":upper.palette?"We build up the color by hand. Each pair varies slightly.":"The outer leather of the boot."],
+    ["Tannery",upper.tannery||"On inquiry","The workshop that prepared the leather."],
     ["Leather article",article,"The leather’s name or reference code."],
     ["Last",last.title,"The form that gives the boot its shape."],
     ["UK size",size||"Not selected",fitNotes[s.last]],
     [narrow||size||widthChosen?"Width":"Widths",fitWidth,narrow?"We make this last in F width only.":"E is the standard width. F gives you more room."],
     ["Upper lining",lining,"The leather against the sides and top of your foot."],
-    ["Sock liner",(s.sock==="full"?"Full length":"Half length")+" · "+lining+(linerRequest(s)?" · On enquiry":""),s.sock==="full"?"The sock liner covers the structural insole from heel to toe.":"The sock liner ends at the arch. Your forefoot rests on the leather insole."],
+    ["Sock liner",(s.sock==="full"?"Full length":"Half length")+" · "+lining+(linerRequest(s)?" · On inquiry":""),s.sock==="full"?"The sock liner covers the structural insole from heel to toe.":"The sock liner ends at the arch. Your forefoot rests on the leather insole."],
     ["Construction","Hand-lasted and hand-welted","We shape the upper over the last, then sew the welt to the upper and insole."],
     ["Outsole stitching (SPI)",workshop.spi(s),"We count the hand stitches joining the outsole to the welt. The upper has its own seams."],
     ["Outsole",value("sole",s)+(s.sole==="vibram"?"":" · Closed channel"),get("sole",s).description+(s.sole==="vibram"?".":" with hand stitching concealed beneath a leather flap.")],
-    ["Sole edge",value("edge",s),"The colour of the visible edge around the sole."],
+    ["Sole edge",value("edge",s),"The color of the visible edge around the sole."],
     ["Heel finish",value("heel",s),get("heel",s).description+"."],
     ...(s.waist?[["Heel pitch","By consultation","We can refine the angle of the heel with you while keeping your chosen profile."]]:[]),
     ["Waist",value("waist",s),s.waist?get("waist",s).description+".":"The narrow part of the sole beneath the arch."],
@@ -315,15 +315,15 @@ function render(){
   renderSpecifications();
   const index=leathers.indexOf(topLayer(pair));
   const material=topLayer(pair);
-  find('#colour').textContent=material.colour;
+  find('#color').textContent=material.color;
   find('#leather-article').textContent=material.palette?"Patina Calf":leatherBook.articleName(material);
   find('#source-label').textContent=material.palette?"Service":"Tannery";
-  find('#tannery').textContent=material.request?'On enquiry':material.palette?material.article:material.tannery||"On enquiry";
+  find('#tannery').textContent=material.request?'On inquiry':material.palette?material.article:material.tannery||"On inquiry";
   find('#story').textContent=material.story||notes[index]||({suede:"A soft nap catches the light as the boot moves.",grain:"The raised grain gives the leather depth.",museum:"Light and dark tones vary across each hide.",plain:"A smooth, fine surface with a soft sheen."}[material.family]);
-  for(const el of all('.colour > *'))el.title=el.textContent;
+  for(const el of all('.color > *'))el.title=el.textContent;
   find('#route').textContent=services[line(pair)];
   find('#route').setAttribute("aria-label",services[line(pair)]+" · Compare services");
-  find('#timing').innerHTML=line(pair)==='rtw'?'Made in 25–30 days · 14-day returns':commitment.timing(line(pair))+(linerRequest(pair)?' · Liner on enquiry':'');
+  find('#timing').innerHTML=line(pair)==='rtw'?'Made in 25–30 days · 14-day returns':commitment.timing(line(pair))+(linerRequest(pair)?' · Liner on inquiry':'');
   renderProposal();
 
   find('#cost').innerHTML=(line(pair)!=='rtw'?'<small>From </small>':'')+'$'+price(pair)+' <small>USD</small>';
@@ -399,9 +399,9 @@ function item(k,v,title,art,caption=""){
 // guide stays in How to Choose. These notes describe the current pair only.
 function makerNote(s){
   const hide=topLayer(s);
-  if(s.waist==='fiddleback')return 'Open Waist to see the ridge we shape by hand down the centre of the sole.';
-  if(s.waist==='round')return 'We round the waist by hand where the sole draws in towards the heel.';
-  if(s.heel==='tapered')return 'Follow the back of the heel. We cut it in towards the ground for a lighter profile.';
+  if(s.waist==='fiddleback')return 'Open Waist to see the ridge we shape by hand down the center of the sole.';
+  if(s.waist==='round')return 'We round the waist by hand where the sole draws in toward the heel.';
+  if(s.heel==='tapered')return 'Follow the back of the heel. We cut it in toward the ground for a lighter profile.';
   if(s.heel==='slight')return 'We take a little off the back of the heel, just enough to soften its line.';
   if(s.sole==='vibram')return 'The round studs sit under the forefoot and heel. The waist between them stays smooth.';
   if(s.sole==='jr')return 'We use oak-bark tanned leather for the JR sole. Look for the stamp under the forefoot.';
@@ -485,7 +485,7 @@ function renderEditor(){
     choices+='<button class="full" data-part="extras">Toe Protection &amp; Shoe Trees →</button>';
   }
   if(k==='waist')choices+='<button class="full" data-dialog="compare" data-finishing>Explore the Finishing →</button>';
-  if(['heel','lining','last'].includes(k))choices+='<button class="full" data-request="'+k+'">'+({heel:'Ask About a Seamless Heel',lining:'Request Another Lining Colour',last:'Ask About a Sharper Shape'})[k]+' →</button>';
+  if(['heel','lining','last'].includes(k))choices+='<button class="full" data-request="'+k+'">'+({heel:'Ask About a Seamless Heel',lining:'Request Another Lining Color',last:'Ask About a Sharper Shape'})[k]+' →</button>';
   find('#choices').innerHTML=choices;
 }
 let menuScroll=0, productScroll=0, activePoint='';

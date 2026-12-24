@@ -271,7 +271,7 @@
 #soho .editor #choices [data-key=waist] svg {height:100%;width:100%}
 #soho[data-editing=waist] #pair>svg {width:100%;height:100%}
 
-/* One shared interior, with independent choices for coverage and colour. */
+/* One shared interior, with independent choices for coverage and color. */
 .liner-choice {grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #duo .liner-choice button,#soho .editor .liner-choice button {
   text-align:left;padding:9px;min-height:58px;line-height:1.35;font-size:14px;
@@ -283,8 +283,8 @@
 .liner-choice small {display:block;font-size:13px;margin-top:3px}
 #soho .editor #choices .liner-note,#duo .liner-note {grid-column:1/-1;font-size:13px;line-height:1.45;min-height:2lh;margin:0;color:var(--muted)}
 #duo .liner-note {margin:9px 0}
-.lining-colour {display:block;grid-column:1/-1;font-size:14px;font-weight:600}
-#duo .lining-colour {margin-bottom:8px}
+.lining-color {display:block;grid-column:1/-1;font-size:14px;font-weight:600}
+#duo .lining-color {margin-bottom:8px}
 @media(max-width:800px) {
   /* The scroll pane already starts below the boot. An extra stage-sized
      margin on a tile can cause the browser to scroll the whole document. */

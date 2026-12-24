@@ -1,5 +1,5 @@
-// Article-level visual estimates, shared by all colours and views. span is
-// the width of one swatch on a 720-unit SoHo reference, never millimetres.
+// Article-level visual estimates, shared by all colors and views. span is
+// the width of one swatch on a 720-unit SoHo reference, never millimeters.
 // The surface builder consumes this same table, without shipping Sharp to buyers.
 const materials = (() => {
   function profile(span, exponent, reflection, toeShine, quarterShine, shoulder, grain=1, toeGrain=grain) {

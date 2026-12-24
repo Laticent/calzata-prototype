@@ -1,8 +1,8 @@
 // Rubber finishes in the SoHo drawing's coordinate system. Every instance
 // receives its own SVG ids, including the two live comparison drawings.
-function mouldedMark(x,y,angle=90,scale=1) {
+function moldedMark(x,y,angle=90,scale=1) {
   const border="M-49 -10L-30 -25H30L49 -10V10L30 25H-30L-49 10Z";
-  // Outlined lettering keeps the mould impression independent of device fonts.
+  // Outlined lettering keeps the mold impression independent of device fonts.
   const word="M-40 -8L-34 8L-27 -8M-24 -3V8M-24 -8V-7M-19 -9V8M-19 0C-10 -11 -4 9 -14 8Q-17 8 -19 6M-6 -3V8M-6 0Q-3 -4 1 -3M13 -3V8M13 -1C1 -11 -1 13 10 7L13 5M17 -3V8M17 0Q25 -8 27 0V8M27 0Q36 -8 37 0V8";
   const stamp=`<path d="${border}" stroke-width="2.6"/><path d="${word}" stroke-width="2.6"/>`;
   return `<g data-stamp="vibram" transform="translate(${x} ${y}) rotate(${angle}) scale(${scale})" fill="none" stroke-linejoin="round" stroke-linecap="round">
@@ -55,7 +55,7 @@ function studdedSole(id,sole,heel){
       <path d="${stitch}" stroke="#554d46" stroke-width="2.6" stroke-dasharray="5 4"/>
     </g>
     ${fore.map(stud).join("")}
-    ${mouldedMark(394,606,94,.87)}
+    ${moldedMark(394,606,94,.87)}
     <path d="${sole}" fill="#222" filter="url(#${id}-grain)" opacity=".145"/>
   </g>
   <g data-rubber="heel" clip-path="url(#${id}-heel-cut)">
@@ -90,7 +90,7 @@ function vibramTopy(id,patch,sculpted){
     <g clip-path="url(#${id}-protector)">
       <path d="${patch}" fill="url(#${id}-diamond)" opacity=".48" stroke="#191715" stroke-width="10"/>
       <path d="${patch}" fill="none" stroke="#877b6d" stroke-width="1.8"/>
-      ${marks.map(args=>mouldedMark(...args)).join("")}
+      ${marks.map(args=>moldedMark(...args)).join("")}
       ${pins.map(([x,y])=>`<circle data-pin="" cx="${x}" cy="${y}" r="5.35" stroke="#17110b" stroke-width="2.1" fill="url(#${id}-pin)"/>`).join("")}
     </g>
   </g>`;

@@ -28,9 +28,9 @@ const workshop=(()=>{
     delivery:['Delivery & duties',''],
     leather:['Beyond the swatches','Could you source another leather for this SoHo, perhaps through a limited run or group order?'],
     pattern:['A different silhouette','Could we adapt this pattern from a reference photograph?'],
-    heel:['A seamless heel','Could you make the back of the upper without a centre seam, keeping my selected heel stack?'],
+    heel:['A seamless heel','Could you make the back of the upper without a center seam, keeping my selected heel stack?'],
     last:['A sharper silhouette','Could we explore a sharper almond last or a longer vamp? How would this affect fit?'],
-    lining:['Another lining colour','Could you offer another colour for the upper lining and sock liner?']
+    lining:['Another lining color','Could you offer another color for the upper lining and sock liner?']
   };
   function open(kind,s,trigger){
     const [title,idea]=requests[kind],custom=kind!=='delivery';
@@ -61,7 +61,7 @@ const workshop=(()=>{
     {value:"half",title:"Half sock liner",coverage:"Heel to arch"},
     {value:"full",title:"Full sock liner",coverage:"Heel to toe",request:true}
   ];
-  // The full moulded sole covers the arch. Topy ends at the forepart.
+  // The full molded sole covers the arch. Topy ends at the forepart.
   const canPlate=s=>["leather","jr"].includes(s.sole);
   const allowsWaist=s=>!(s.sole==="vibram" && s.waist==="fiddleback");
   const canBuild=s=>allowsWaist(s) && (!s.plate||canPlate(s));

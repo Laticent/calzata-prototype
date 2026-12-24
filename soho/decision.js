@@ -6,7 +6,7 @@ const decision=(()=>{
   const simple=s=>topLayer(s).family==='plain';
   const pairName=i=>'Pair '+(i===0?'A':'B');
   const difference=(a,b)=>Object.keys(stock).filter(k=>a[k]!==b[k]);
-  const labels={upper:'leather',last:'last',edge:'edge colour',heel:'heel finish',lining:'lining colour',sock:'sock liner length',sole:'outsole',waist:'waist',plate:'toe plate',trees:'shoe trees'};
+  const labels={upper:'leather',last:'last',edge:'edge color',heel:'heel finish',lining:'lining color',sock:'sock liner length',sole:'outsole',waist:'waist',plate:'toe plate',trees:'shoe trees'};
   function premium(s){
     const standard={...s,waist:''}, amount=price(s)-price(standard);
     const included=charges(s).filter(([,v])=>!v).map(([k])=>k);
@@ -19,7 +19,7 @@ const decision=(()=>{
     if([a,b].some(patinaRequest))notes.push('We’ll confirm the patina and its price in your quote.');
     if(ready(a)!==ready(b)){
       const r=ready(a)?'A':'B',other=r==='A'?'B':'A';
-      notes.push('Pair '+r+' allows a return within 14 days on unworn pairs with authorisation. Pair '+other+' is final sale.'+(price(a)===price(b)&&!linerRequest(a)&&!linerRequest(b)&&![a,b].some(patinaRequest)?' The starting price is the same.':''));
+      notes.push('Pair '+r+' allows a return within 14 days on unworn pairs with authorization. Pair '+other+' is final sale.'+(price(a)===price(b)&&!linerRequest(a)&&!linerRequest(b)&&![a,b].some(patinaRequest)?' The starting price is the same.':''));
     }
     if(!!a.waist!==!!b.waist)notes.push(premium(a.waist?a:b));
     else if(a.waist!==b.waist)notes.push('Fiddleback adds a central ridge. Round gives a continuous curve. Both carry the same finishing premium.');
@@ -29,14 +29,14 @@ const decision=(()=>{
       notes.push('Pair A has '+surface[a.sole]+'. Pair B has '+surface[b.sole]+'.');
     }
     if(a.upper!==b.upper){
-      const care={suede:'Brush suede dry to lift the nap.',plain:'Smooth calf takes a polish.',grain:'A soft brush reaches the grain.',museum:'Neutral care helps preserve the tonal variation in museum calf.',patina:'Use a soft, dry cloth to preserve the layers of colour in a hand patina.'};
+      const care={suede:'Brush suede dry to lift the nap.',plain:'Smooth calf takes a polish.',grain:'A soft brush reaches the grain.',museum:'Neutral care helps preserve the tonal variation in museum calf.',patina:'Use a soft, dry cloth to preserve the layers of color in a hand patina.'};
       const materials=[...new Set([a,b].map(s=>topLayer(s).family))];
-      notes.push(materials.length===1?'Both uppers share a leather family. Compare their colour and markings in the leather view. '+care[materials[0]]:materials.map(f=>care[f]).join(' '));
+      notes.push(materials.length===1?'Both uppers share a leather family. Compare their color and markings in the leather view. '+care[materials[0]]:materials.map(f=>care[f]).join(' '));
     }
     if(a.heel!==b.heel)notes.push('Taper changes the outside profile. Heel hold depends on fit inside the boot.');
     if(a.edge!==b.edge)notes.push('A lighter edge draws a line around the sole. A darker one blends with a dark upper.');
     if(a.sock!==b.sock)notes.push('A half liner ends at the arch. A full liner covers the insole to the toe. We’ll confirm availability and price for the full liner.');
-    if(a.lining!==b.lining)notes.push('The colour inside changes. Both retain the vegetable-tanned lining and sock liner.');
+    if(a.lining!==b.lining)notes.push('The color inside changes. Both retain the vegetable-tanned lining and sock liner.');
     if(a.plate!==b.plate)notes.push('A toe plate protects the tip of the sole. We recommend one when that’s where your soles wear first.');
     if(a.trees!==b.trees)notes.push('Lasted shoe trees add $100. A well-fitting pair you own may be enough.');
     return notes;
@@ -57,10 +57,10 @@ const decision=(()=>{
     }
     if(!keys.length)return result('The same design','Try a different leather or sole on one pair to see the difference.');
     const details={
-      lining:'Only the lining colour changes. Both use vegetable-tanned leather inside.',
+      lining:'Only the lining color changes. Both use vegetable-tanned leather inside.',
       heel:'Only the heel profile changes. The fit inside stays the same.',
       waist:'Only the shape under the arch changes. Both pairs are hand-welted.',
-      edge:'Only the colour along the sole changes.',
+      edge:'Only the color along the sole changes.',
       plate:'The toe plate helps if the tip of your sole wears first.',
       trees:'The boots are identical. Choose the trees if you need a pair that fits this last.'
     };

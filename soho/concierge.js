@@ -4,8 +4,8 @@ const concierge=(()=>{
     suede:['The nap flattens at the flex points and may look lighter or darker as it moves.','Once dry, brush gently with a suede brush to lift the nap. Keep wax and smooth-leather cream off the suede.'],
     plain:['Expect folds across the vamp. A polished toe will usually keep more shine than the leather where your foot bends.','Wipe away grit with a soft cloth. Use a little compatible calf cream when the leather feels dry. Test on a hidden spot first.'],
     grain:['The raised grain catches light as the vamp creases. Dust collects in the recesses.','Brush gently into the grain. Use compatible cream sparingly so it does not build up in the texture.'],
-    museum:['The mottling varies across the hide. Creases and polish change how the lighter areas catch the light.','Brush off dust. We favour a compatible neutral cream to preserve the lighter tones. Coloured polish can mask them.'],
-    patina:['Hand-applied colour varies across each pair. The high points may lighten with wear.','Use a soft, dry cloth. We can advise on care for your particular finish before you use cleaners or coloured polish.']
+    museum:['The mottling varies across the hide. Creases and polish change how the lighter areas catch the light.','Brush off dust. We favor a compatible neutral cream to preserve the lighter tones. Colored polish can mask them.'],
+    patina:['Hand-applied color varies across each pair. The high points may lighten with wear.','Use a soft, dry cloth. We can advise on care for your particular finish before you use cleaners or colored polish.']
   };
   function care(s){
     const o=topLayer(s),[wear,routine]=careByFamily[o.family];
@@ -22,8 +22,8 @@ const concierge=(()=>{
     find('#repairs').textContent=(s.plate?'Have a loose plate checked before it catches. ':s.sole==='topy'?'Replace the rubber forepart before it wears through to leather. ':'Check the toe and heel for uneven wear. ')+'A cobbler can replace the top piece before wear reaches the heel stack. When the welt and upper are sound, a cobbler can usually replace the sole too.';
   }
 
-  const itemisation=s=>charges(s).map(([k,v])=>[k,v?'$'+v:'Included']).concat(topLayer(s).request?[[value('upper',s)+' patina','On enquiry']]:[],linerRequest(s)?[[value('sock',s),'On enquiry']]:[]);
-  const policy=s=>terms(s)+(line(s)==='rtw'?' on unworn pairs with our authorisation. Our shop shows current availability and price.':'. The 14-day return window excludes custom pairs. No returns or exchanges for a change of mind or size. We cover all return costs for confirmed faults. To report a fault or a difference from your order, keep the pair unworn and email info@yearnshoemaker.com within seven days of delivery.');
+  const itemization=s=>charges(s).map(([k,v])=>[k,v?'$'+v:'Included']).concat(topLayer(s).request?[[value('upper',s)+' patina','On inquiry']]:[],linerRequest(s)?[[value('sock',s),'On inquiry']]:[]);
+  const policy=s=>terms(s)+(line(s)==='rtw'?' on unworn pairs with our authorization. Our shop shows current availability and price.':'. The 14-day return window excludes custom pairs. No returns or exchanges for a change of mind or size. We cover all return costs for confirmed faults. To report a fault or a difference from your order, keep the pair unworn and email info@yearnshoemaker.com within seven days of delivery.');
   const otherCosts='We can quote shipping to your address. Local taxes and import duties are yours to pay unless your quote includes them.';
   const asLines=list=>list.map(row=>row.join(' — ')).join('\n');
   const specs=s=>[...rows(s),['Construction','Hand-lasted and hand-welted'],['Outsole stitching',workshop.spi(s)],['Hardware',workshop.hardware(s)],...(s.waist?[['Heel pitch','By consultation']]:[]),['Upper lining, sock liner, heel counter and toe puff','Vegetable-tanned leather']];
@@ -32,15 +32,15 @@ const concierge=(()=>{
     s.waist?(s.sole==='vibram'?'Could we discuss the heel pitch and welt fudging?':'Could we discuss the heel pitch, welt fudging and channel finish?'):'',
     s.last==='y10'?'Can you make the SoHo on the Y10 loafer last?':'',
     !topLayer(s).tannery?'Please confirm the source of the upper leather.':'',
-    topLayer(s).request?'Can you make this patina on the SoHo? Please confirm the shade, finish and price.':topLayer(s).palette?'Please confirm the hand finish and colour range.':'',
+    topLayer(s).request?'Can you make this patina on the SoHo? Please confirm the shade, finish and price.':topLayer(s).palette?'Please confirm the hand finish and color range.':'',
   ].filter(Boolean);
   const quoteQuestions=s=>[...questions(s),advice.known(s)?'I know my fit on this last. Please confirm the delivery estimate.':'Please check my size and width on '+s.last.toUpperCase()+' and confirm the delivery estimate.'].join(' ');
   // Shared summaries deliberately exclude private fit history and free-form notes.
   function record(s,bespoke=false,forEmail=false){
     const items=[asLines(specs(s))];
-    if(bespoke)items.unshift('Bespoke consultation · Reference design only. Fittings, price, timing and terms by enquiry.');
+    if(bespoke)items.unshift('Bespoke consultation · Reference design only. Fittings, price, timing and terms by inquiry.');
     else {
-      items.push(advice.sizeText(s),asLines(itemisation(s)),cost(s)+' USD · '+services[line(s)]);
+      items.push(advice.sizeText(s),asLines(itemization(s)),cost(s)+' USD · '+services[line(s)]);
       if(!forEmail)items.push(fitNotes[s.last],policy(s),otherCosts);
     }
     return items.join('\n');
@@ -48,7 +48,7 @@ const concierge=(()=>{
   function comparison(pairs){
     const diff=price(pairs[1])-price(pairs[0]);
     return ['Yearn Shoemaker · SoHo comparison',...pairs.map((s,i)=>'Pair '+(i?'B':'A')+'\n'+record(s)),
-      pairs.some(patinaRequest)?'Patina availability and price on enquiry.':pairs.some(linerRequest)?'Full sock liner availability and price on enquiry.':diff?'Pair B starts $'+Math.abs(diff)+(diff>0?' above':' below')+' Pair A.':'Both start at the same price.',
+      pairs.some(patinaRequest)?'Patina availability and price on inquiry.':pairs.some(linerRequest)?'Full sock liner availability and price on inquiry.':diff?'Pair B starts $'+Math.abs(diff)+(diff>0?' above':' below')+' Pair A.':'Both start at the same price.',
       ...decision.implications(pairs)].join('\n\n');
   }
   function tools(kind){
@@ -103,7 +103,7 @@ const concierge=(()=>{
     const question=bespoke?'What would you like to change?':art?'Anything for the workshop?':'Any preferences or deadlines?';
     const action=bespoke?'Discuss Bespoke':art?'Discuss This Commission':'Request a Quote';
     const rate=bespoke?'':(linerRequest(s)?'<p>We’ll confirm availability and price for the full sock liner in your quote.</p>':'')+'<div class="bill"><strong>'+cost(s)+' USD</strong><span>'+services[kind]+'</span></div>'+
-       '<p>'+(rtw?policy(s):commitment.timing(kind)+'. We make this pair to your specifications. The 14-day House Spec return window excludes custom pairs.')+'</p>' +(art?'<p class="cost-context">'+decision.premium(s)+'</p>':'')+'<details><summary>Price Breakdown</summary>'+list(itemisation(s))+'<p>'+otherCosts+'</p></details>';
+       '<p>'+(rtw?policy(s):commitment.timing(kind)+'. We make this pair to your specifications. The 14-day House Spec return window excludes custom pairs.')+'</p>' +(art?'<p class="cost-context">'+decision.premium(s)+'</p>':'')+'<details><summary>Price Breakdown</summary>'+list(itemization(s))+'<p>'+otherCosts+'</p></details>';
     const delivery='<button type="button" class="text-link workshop-link" data-request="delivery">Check Arrival &amp; Duty Coverage</button>';
     const personal='<label for="aim">What do you need?</label><select id="aim"><option>Personal fit</option><option>New pattern</option><option>Personal fit and new pattern</option></select>';
     const notes='<label for="brief">'+question+' <small>Optional</small></label><textarea id="brief" maxlength="650" rows="2" placeholder="'+

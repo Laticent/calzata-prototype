@@ -6,7 +6,7 @@ window.sohoLight=(()=>{
   const hints={
     suede:['The nap looks cooler where the morning light falls.','','Low light picks out the nap along the instep.','Soft reflections trace the curve of the toe.'],
     plain:['A narrow reflection runs down the smooth calf.','','A low sun brings a warm sheen to the toe.','Look for the fine highlight along the instep.'],
-    museum:['Cool light draws out the darker pools of colour.','','Warm light brings out the contrast in the marbling.','The darker tones of the hide draw closer together.'],
+    museum:['Cool light draws out the darker pools of color.','','Warm light brings out the contrast in the marbling.','The darker tones of the hide draw closer together.'],
     grain:['Light from the heel side picks out the raised grain.','','Low light grazes the grain across the vamp.','The grain catches small reflections on the curves.'],
     patina:['Cool light brings out the edges of the burnishing.','','Notice how the warm light changes the hand finish.','The burnished toe deepens in the softer light.']
   };
