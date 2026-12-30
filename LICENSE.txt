@@ -1,0 +1,12 @@
+Copyright (c) Calzata. All rights reserved.
+
+This repository holds confidential prototype material shared for private review
+only. No license is granted. You may not use, copy, modify, distribute, archive,
+train on, reverse engineer, decompile or create derivative works from any part
+of it without the owner's prior written permission.
+
+The material is provided "as is", without warranty of any kind. The prototypes
+are design studies, not live shops; prices, options and lead times are
+illustrative. Product names, logos and photographs belong to their respective
+owners and are not licensed for reuse. Font licenses are included beside the
+fonts.
